@@ -1,10 +1,30 @@
-﻿.venv/
+# Virtual environments
+.venv/
 venv/
+env/
+
+# Python bytecode & test caches
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.coverage
+
+# Jupyter / Google Colab checkpoints
+.ipynb_checkpoints/
+
+# Environment variables & Streamlit secrets
 .env
 .streamlit/secrets.toml
-.DS_Store
+
+# Generated audio & temporary runtime cache
 *.mp3
+*.wav
+data/cache/live_weather_cache.json
 *.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
