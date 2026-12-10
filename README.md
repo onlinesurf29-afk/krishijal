@@ -1,4 +1,4 @@
-﻿# KrishiJal: Drought-Adaptive Crop Recommendation & Hydrological Water-Budgeting System
+# KrishiJal: Drought-Adaptive Crop Recommendation & Hydrological Water-Budgeting System
 
 **Vishwakarma Institute of Technology (VIT), Pune**  
 **Course:** Engineering Design and Innovation – 1 (EDI-1, 2026–27)  
@@ -9,7 +9,7 @@
 
 ## Overview
 
-**KrishiJal** is a zero-hardware, 4-tier agro-hydrological decision support system built for smallholder farmers in semi-arid Maharashtra (anchored and empirically validated in **Latur, Marathwada**). Unlike conventional soil-only crop recommendation models that assume unlimited water availability, KrishiJal pairs biochemical soil suitability with forward-looking **FAO-56 crop evapotranspiration ($ET_c$)** water budgeting to eliminate water-thirsty crops before mid-season dry spells (*dushkar*) cause crop failure.
+**KrishiJal** is a zero-hardware, 4-tier agro-hydrological decision support system built for smallholder farmers in semi-arid Maharashtra (anchored and empirically validated in **Latur, Marathwada**). Unlike conventional soil-only crop recommendation models that assume unlimited water availability, KrishiJal pairs biochemical soil suitability with forward-looking **FAO-56 crop evapotranspiration ($ET_c$)** water budgeting to filter out water-thirsty crops before mid-season dry spells (*dushkar*) cause crop failure.
 
 ### Key Capabilities
 1. **Tier 1 — Document Intelligence (OCR) & "No Soil Card" Presets:** Extracts N, P, K, and pH directly from Government Soil Health Card photos using OpenCV (deskewing, bilateral filtering, CLAHE) and bilingual EasyOCR (English/Devanagari), plus a one-tap soil-depth preset (*Deep Black / Medium Black / Shallow*) for farmers without a printed card.
@@ -55,3 +55,40 @@ krishijal/
 ├── ui/{screen1_soil_input.py, screen2_recommendations.py, screen3_audio_ivr.py}
 ├── benchmarks/evaluate_paper.py              # Ablation benchmarks & 300-DPI IEEE plots
 └── tests/{test_contracts.py, fixtures/mock_pipeline_output.json}
+```
+
+---
+
+## Local Setup & Quick Start
+
+### 1. Clone and Install Dependencies
+```bash
+git clone [https://github.com/](https://github.com/)<your-username>/krishijal.git
+cd krishijal
+python -m venv .venv
+
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 2. Verify Data Contracts
+```bash
+pytest tests/test_contracts.py -v
+```
+
+### 3. Launch the Streamlit Application
+```bash
+streamlit run app.py
+```
+*Use the sidebar toggle to switch between **Live Open-Meteo API** and **Offline IMD Cache** mode.*
+
+---
+
+## Data Sources & Attribution
+* **Soil & Agronomic Thresholds:** ICAR / NBSS&LUP Soil Health Card guidelines and FAO Irrigation & Drainage Paper 56.
+* **Meteorological Forecasts:** [Open-Meteo](https://open-meteo.com/) (16-Day Weather Forecast API & ECMWF EC46/SEAS5 Seasonal Forecast API) with India Meteorological Department (IMD) 30-year district climatological normals for offline fallback.
+* **Market Prices:** Agmarknet / Data.gov.in APMC modal spot prices.
