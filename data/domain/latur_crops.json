@@ -1,0 +1,208 @@
+{
+  "bajra": {
+    "crop_name_en": "Pearl Millet (Bajra)",
+    "crop_name_mr": "बाजरी",
+    "season": "Kharif",
+    "duration_days": 85,
+    "fao56": {
+      "kc_ini": 0.35,
+      "kc_mid": 1.00,
+      "kc_end": 0.30,
+      "stage_days": {"ini": 15, "dev": 25, "mid": 30, "late": 15},
+      "depletion_fraction_p": 0.55,
+      "max_dry_spell_tolerance_days": 14
+    },
+    "icar_optimal_soil": {"N": [60, 120], "P": [25, 50], "K": [120, 220], "pH": [6.5, 8.2]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 8.5, "input_cost_inr_per_acre": 7500},
+    "intercrops": [
+      {
+        "companion_crop_id": "moong",
+        "companion_name_en": "Green Gram (Moong)",
+        "companion_name_mr": "मूग",
+        "row_ratio": "2:1",
+        "expected_ler": 1.24,
+        "drought_hedge_benefit_en": "65-day legume fixes soil nitrogen and gives early harvest income if late rains fail.",
+        "drought_hedge_benefit_mr": "६५ दिवसांचे मूग पीक जमिनीत नत्र वाढवते आणि परतीचा पाऊस हुकल्यास लवकर उत्पन्न देते."
+      }
+    ]
+  },
+  "jowar": {
+    "crop_name_en": "Sorghum (Jowar)",
+    "crop_name_mr": "ज्वारी",
+    "season": "Kharif / Rabi",
+    "duration_days": 105,
+    "fao56": {
+      "kc_ini": 0.35,
+      "kc_mid": 1.05,
+      "kc_end": 0.55,
+      "stage_days": {"ini": 20, "dev": 30, "mid": 35, "late": 20},
+      "depletion_fraction_p": 0.55,
+      "max_dry_spell_tolerance_days": 14
+    },
+    "icar_optimal_soil": {"N": [70, 130], "P": [30, 55], "K": [130, 240], "pH": [6.5, 8.3]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 9.0, "input_cost_inr_per_acre": 9000},
+    "intercrops": [
+      {
+        "companion_crop_id": "tur",
+        "companion_name_en": "Pigeon Pea (Tur)",
+        "companion_name_mr": "तूर",
+        "row_ratio": "3:1",
+        "expected_ler": 1.28,
+        "drought_hedge_benefit_en": "Deep-rooted Tur taps subsoil moisture while Jowar provides grain and fodder security.",
+        "drought_hedge_benefit_mr": "ज्वारीतून धान्य व चारा मिळतो आणि तुरीची खोल मुळे दुष्काळातही उत्पन्न टिकवतात."
+      }
+    ]
+  },
+  "moong": {
+    "crop_name_en": "Green Gram (Moong)",
+    "crop_name_mr": "मूग",
+    "season": "Kharif",
+    "duration_days": 65,
+    "fao56": {
+      "kc_ini": 0.40,
+      "kc_mid": 1.05,
+      "kc_end": 0.35,
+      "stage_days": {"ini": 12, "dev": 20, "mid": 20, "late": 13},
+      "depletion_fraction_p": 0.45,
+      "max_dry_spell_tolerance_days": 11
+    },
+    "icar_optimal_soil": {"N": [20, 50], "P": [35, 60], "K": [120, 200], "pH": [6.2, 7.8]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 3.5, "input_cost_inr_per_acre": 6500},
+    "intercrops": [
+      {
+        "companion_crop_id": "bajra",
+        "companion_name_en": "Pearl Millet (Bajra)",
+        "companion_name_mr": "बाजरी",
+        "row_ratio": "1:2",
+        "expected_ler": 1.24,
+        "drought_hedge_benefit_en": "Fast 65-day maturity escapes late-August monsoon breaks.",
+        "drought_hedge_benefit_mr": "६५ दिवसांत काढणीला येत असल्याने ऑगस्टअखेरच्या पावसाच्या खंडापासून बचाव होतो."
+      }
+    ]
+  },
+  "urad": {
+    "crop_name_en": "Black Gram (Urad)",
+    "crop_name_mr": "उडीद",
+    "season": "Kharif",
+    "duration_days": 70,
+    "fao56": {
+      "kc_ini": 0.40,
+      "kc_mid": 1.05,
+      "kc_end": 0.35,
+      "stage_days": {"ini": 15, "dev": 20, "mid": 22, "late": 13},
+      "depletion_fraction_p": 0.45,
+      "max_dry_spell_tolerance_days": 11
+    },
+    "icar_optimal_soil": {"N": [20, 50], "P": [35, 60], "K": [120, 210], "pH": [6.2, 7.8]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 3.8, "input_cost_inr_per_acre": 6800},
+    "intercrops": [
+      {
+        "companion_crop_id": "tur",
+        "companion_name_en": "Pigeon Pea (Tur)",
+        "companion_name_mr": "तूर",
+        "row_ratio": "4:2",
+        "expected_ler": 1.25,
+        "drought_hedge_benefit_en": "Early Urad cashflow pairs with long-duration drought-tolerant Tur.",
+        "drought_hedge_benefit_mr": "उडदाचे लवकर उत्पन्न आणि तुरीची दुष्काळ सहनशक्ती मिळून आर्थिक धोका कमी होतो."
+      }
+    ]
+  },
+  "tur": {
+    "crop_name_en": "Pigeon Pea (Tur)",
+    "crop_name_mr": "तूर",
+    "season": "Kharif",
+    "duration_days": 150,
+    "fao56": {
+      "kc_ini": 0.40,
+      "kc_mid": 1.05,
+      "kc_end": 0.45,
+      "stage_days": {"ini": 25, "dev": 40, "mid": 55, "late": 30},
+      "depletion_fraction_p": 0.50,
+      "max_dry_spell_tolerance_days": 16
+    },
+    "icar_optimal_soil": {"N": [25, 60], "P": [40, 70], "K": [140, 240], "pH": [6.5, 8.0]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 5.2, "input_cost_inr_per_acre": 11500},
+    "intercrops": [
+      {
+        "companion_crop_id": "moong",
+        "companion_name_en": "Green Gram (Moong)",
+        "companion_name_mr": "मूग",
+        "row_ratio": "1:2",
+        "expected_ler": 1.28,
+        "drought_hedge_benefit_en": "Early Moong harvest in 65 days offsets Tur's 150-day maturity window.",
+        "drought_hedge_benefit_mr": "तूर १५० दिवसांत तयार होईपर्यंत ६५ दिवसांत मूग काढणीस येऊन लवकर पैसा मिळवून देतो."
+      }
+    ]
+  },
+  "soybean": {
+    "crop_name_en": "Soybean",
+    "crop_name_mr": "सोयाबीन",
+    "season": "Kharif",
+    "duration_days": 100,
+    "fao56": {
+      "kc_ini": 0.40,
+      "kc_mid": 1.15,
+      "kc_end": 0.50,
+      "stage_days": {"ini": 20, "dev": 30, "mid": 35, "late": 15},
+      "depletion_fraction_p": 0.50,
+      "max_dry_spell_tolerance_days": 8
+    },
+    "icar_optimal_soil": {"N": [30, 75], "P": [50, 80], "K": [150, 260], "pH": [6.0, 7.6]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 7.0, "input_cost_inr_per_acre": 14000},
+    "intercrops": [
+      {
+        "companion_crop_id": "tur",
+        "companion_name_en": "Pigeon Pea (Tur)",
+        "companion_name_mr": "तूर",
+        "row_ratio": "4:2",
+        "expected_ler": 1.32,
+        "drought_hedge_benefit_en": "Deep taproot of Tur taps subsoil moisture during mid-season dry spells when shallow soybean pods fail.",
+        "drought_hedge_benefit_mr": "पावसाच्या खंडात सोयाबीनच्या शेंगा गळाल्यास तुरीची खोल मुळे पीक वाचवून उत्पन्न देतात."
+      }
+    ]
+  },
+  "cotton": {
+    "crop_name_en": "Cotton (Kapus)",
+    "crop_name_mr": "कापूस",
+    "season": "Kharif",
+    "duration_days": 160,
+    "fao56": {
+      "kc_ini": 0.35,
+      "kc_mid": 1.15,
+      "kc_end": 0.70,
+      "stage_days": {"ini": 30, "dev": 50, "mid": 55, "late": 25},
+      "depletion_fraction_p": 0.65,
+      "max_dry_spell_tolerance_days": 9
+    },
+    "icar_optimal_soil": {"N": [80, 150], "P": [40, 70], "K": [180, 320], "pH": [6.5, 8.2]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 6.5, "input_cost_inr_per_acre": 18500},
+    "intercrops": [
+      {
+        "companion_crop_id": "moong",
+        "companion_name_en": "Green Gram (Moong)",
+        "companion_name_mr": "मूग",
+        "row_ratio": "1:1",
+        "expected_ler": 1.22,
+        "drought_hedge_benefit_en": "Short-duration Moong suppresses early weeds and generates cash before cotton boll picking.",
+        "drought_hedge_benefit_mr": "कापूस वेचणीला येण्यापूर्वीच मुगाचे पीक तण नियंत्रण करून लवकर उत्पन्न देते."
+      }
+    ]
+  },
+  "sugarcane": {
+    "crop_name_en": "Sugarcane (Oos)",
+    "crop_name_mr": "ऊस",
+    "season": "Annual",
+    "duration_days": 330,
+    "fao56": {
+      "kc_ini": 0.40,
+      "kc_mid": 1.25,
+      "kc_end": 0.75,
+      "stage_days": {"ini": 45, "dev": 75, "mid": 150, "late": 60},
+      "depletion_fraction_p": 0.65,
+      "max_dry_spell_tolerance_days": 6
+    },
+    "icar_optimal_soil": {"N": [180, 280], "P": [70, 115], "K": [200, 350], "pH": [6.5, 8.0]},
+    "economics_latur": {"avg_yield_qtl_per_acre": 350.0, "input_cost_inr_per_acre": 48000},
+    "intercrops": []
+  }
+}

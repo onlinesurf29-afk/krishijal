@@ -1,0 +1,38 @@
+{
+  "deep_black": {
+    "label_en": "Deep Black Soil (Heavy Vertisol / खोल काळी जमीन)",
+    "label_mr": "खोल काळी जमीन (भारी रेगूर)",
+    "description_en": "Deep (>90 cm) moisture-retentive black cotton soil typical of Latur river basins.",
+    "description_mr": "९० सेमी पेक्षा जास्त खोल व जास्त ओलावा धरून ठेवणारी भारी काळी जमीन.",
+    "nitrogen_kg_ha": 185.0,
+    "phosphorus_kg_ha": 14.5,
+    "potassium_kg_ha": 310.0,
+    "ph": 7.8,
+    "organic_carbon_pct": 0.58,
+    "soil_awc_mm": 135.0
+  },
+  "medium_black": {
+    "label_en": "Medium Black Soil (मध्यम काळी जमीन)",
+    "label_mr": "मध्यम काळी जमीन",
+    "description_en": "Moderate depth (45–90 cm) semi-arid Marathwada upland soil; prone to mid-season dry spells.",
+    "description_mr": "४५ ते ९० सेमी खोलीची मध्यम काळी जमीन; पावसाच्या खंडात लवकर ताण जाणवतो.",
+    "nitrogen_kg_ha": 155.0,
+    "phosphorus_kg_ha": 11.0,
+    "potassium_kg_ha": 240.0,
+    "ph": 7.6,
+    "organic_carbon_pct": 0.46,
+    "soil_awc_mm": 90.0
+  },
+  "shallow": {
+    "label_en": "Shallow / Light Murmad Soil (हलकी / मुरमाड जमीन)",
+    "label_mr": "हलकी / मुरमाड जमीन",
+    "description_en": "Shallow (<45 cm) well-drained soil with low water-holding capacity; best suited for millets & pulses.",
+    "description_mr": "४५ सेमी पेक्षा कमी खोलीची निचऱ्याची जमीन; बाजरी व कडधान्यांसाठी योग्य.",
+    "nitrogen_kg_ha": 120.0,
+    "phosphorus_kg_ha": 8.5,
+    "potassium_kg_ha": 165.0,
+    "ph": 7.2,
+    "organic_carbon_pct": 0.35,
+    "soil_awc_mm": 55.0
+  }
+}

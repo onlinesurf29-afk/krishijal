@@ -1,0 +1,168 @@
+{
+  "soil_profile": {
+    "nitrogen_kg_ha": 200.63,
+    "phosphorus_kg_ha": 4.19,
+    "potassium_kg_ha": 122.85,
+    "ph": 7.7,
+    "organic_carbon_pct": 0.52,
+    "ec_ds_m": 0.31,
+    "source": "ocr",
+    "soil_preset_type": null,
+    "ocr_confidence": 0.91,
+    "needs_manual_review": false,
+    "raw_ocr_warnings": []
+  },
+  "location": {
+    "district": "Latur",
+    "taluka": "Latur",
+    "latitude": 18.39721,
+    "longitude": 76.56784,
+    "elevation_m": 636.0,
+    "sowing_date": "2026-06-20",
+    "soil_awc_mm": 90.0,
+    "initial_soil_moisture_pct": 45.0,
+    "irrigation_mode": "rainfed",
+    "farm_area_acres": 2.0
+  },
+  "weather_source": "open_meteo_live",
+  "daily_weather": [
+    {"day_date": "2026-06-20", "t_max_c": 34.2, "t_min_c": 23.1, "precipitation_mm": 2.0, "et0_mm": 5.4},
+    {"day_date": "2026-06-21", "t_max_c": 35.0, "t_min_c": 23.5, "precipitation_mm": 0.0, "et0_mm": 5.6},
+    {"day_date": "2026-06-22", "t_max_c": 35.4, "t_min_c": 24.0, "precipitation_mm": 0.0, "et0_mm": 5.8},
+    {"day_date": "2026-06-23", "t_max_c": 35.8, "t_min_c": 24.1, "precipitation_mm": 0.0, "et0_mm": 5.9},
+    {"day_date": "2026-06-24", "t_max_c": 36.1, "t_min_c": 24.3, "precipitation_mm": 0.0, "et0_mm": 6.0},
+    {"day_date": "2026-06-25", "t_max_c": 35.5, "t_min_c": 23.8, "precipitation_mm": 0.0, "et0_mm": 5.7},
+    {"day_date": "2026-06-26", "t_max_c": 34.9, "t_min_c": 23.4, "precipitation_mm": 1.5, "et0_mm": 5.5},
+    {"day_date": "2026-06-27", "t_max_c": 35.2, "t_min_c": 23.6, "precipitation_mm": 0.0, "et0_mm": 5.6},
+    {"day_date": "2026-06-28", "t_max_c": 35.7, "t_min_c": 23.9, "precipitation_mm": 0.0, "et0_mm": 5.8},
+    {"day_date": "2026-06-29", "t_max_c": 36.0, "t_min_c": 24.2, "precipitation_mm": 0.0, "et0_mm": 5.9},
+    {"day_date": "2026-06-30", "t_max_c": 35.6, "t_min_c": 23.7, "precipitation_mm": 0.0, "et0_mm": 5.7},
+    {"day_date": "2026-07-01", "t_max_c": 34.8, "t_min_c": 23.2, "precipitation_mm": 4.0, "et0_mm": 5.3},
+    {"day_date": "2026-07-02", "t_max_c": 34.1, "t_min_c": 22.9, "precipitation_mm": 3.5, "et0_mm": 5.1},
+    {"day_date": "2026-07-03", "t_max_c": 34.5, "t_min_c": 23.0, "precipitation_mm": 0.0, "et0_mm": 5.4},
+    {"day_date": "2026-07-04", "t_max_c": 35.0, "t_min_c": 23.4, "precipitation_mm": 0.0, "et0_mm": 5.6},
+    {"day_date": "2026-07-05", "t_max_c": 35.3, "t_min_c": 23.6, "precipitation_mm": 0.0, "et0_mm": 5.7}
+  ],
+  "seasonal_outlook": {
+    "ec46_6wk_precip_anomaly_pct": -22.5,
+    "seas5_seasonal_outlook": "deficit_risk",
+    "root_zone_moisture_pct": 38.0,
+    "summary_en": "11-day dry spell detected in 16-day forecast; ECMWF EC46 projects 22.5% below-normal rainfall over weeks 3–6.",
+    "summary_mr": "पुढील १६ दिवसांत ११ दिवसांचा पावसाचा खंड आहे आणि पुढील ६ आठवड्यांत सरासरीपेक्षा २२.५% कमी पावसाचा अंदाज आहे."
+  },
+  "recommended_cards": [
+    {
+      "crop_id": "bajra",
+      "crop_name_en": "Pearl Millet (Bajra)",
+      "crop_name_mr": "बाजरी",
+      "final_status": "GREEN",
+      "final_score": 89.5,
+      "rf_probability": 0.91,
+      "etc_16d_mm": 53.4,
+      "water_balance_mm": -1.9,
+      "eliminated_by_hydrology": false,
+      "decision_explanation_en": "Strong black-soil match (91%) and low water demand (ETc 53.4 mm) allow Bajra to survive the 11-day Latur dry spell.",
+      "decision_explanation_mr": "काळ्या जमिनीला उत्तम अनुकूल (९१%) आणि कमी पाण्याची गरज असल्यामुळे बाजरी ११ दिवसांचा कोरडा टप्पा सहज सहन करेल.",
+      "mandi_market_name": "Latur APMC",
+      "mandi_modal_price_inr_qtl": 2900.0,
+      "price_source": "apmc_offline_cache",
+      "est_net_profit_inr_per_acre": 17150.0,
+      "recommended_intercrop": {
+        "companion_crop_id": "moong",
+        "companion_name_en": "Green Gram (Moong)",
+        "companion_name_mr": "मूग",
+        "row_ratio": "2:1",
+        "drought_hedge_benefit_en": "65-day legume fixes soil nitrogen and gives early harvest income if late rains fail.",
+        "drought_hedge_benefit_mr": "६५ दिवसांचे मूग पीक जमिनीत नत्र वाढवते आणि परतीचा पाऊस हुकल्यास लवकर उत्पन्न देते.",
+        "expected_ler": 1.24
+      }
+    },
+    {
+      "crop_id": "tur",
+      "crop_name_en": "Pigeon Pea (Tur)",
+      "crop_name_mr": "तूर",
+      "final_status": "AMBER",
+      "final_score": 76.0,
+      "rf_probability": 0.84,
+      "etc_16d_mm": 62.3,
+      "water_balance_mm": -10.8,
+      "eliminated_by_hydrology": false,
+      "decision_explanation_en": "Deep taproot tolerates dry spells well; 1 protective irrigation during pod-filling is advised due to EC46 seasonal deficit.",
+      "decision_explanation_mr": "तुरीची खोल मुळे कोरडा टप्पा सहन करतात; शेंगा भरताना एक संरक्षित पाणी दिल्यास उत्पादन सुरक्षित राहील.",
+      "mandi_market_name": "Latur APMC",
+      "mandi_modal_price_inr_qtl": 8450.0,
+      "price_source": "apmc_offline_cache",
+      "est_net_profit_inr_per_acre": 28400.0,
+      "recommended_intercrop": {
+        "companion_crop_id": "moong",
+        "companion_name_en": "Green Gram (Moong)",
+        "companion_name_mr": "मूग",
+        "row_ratio": "1:2",
+        "drought_hedge_benefit_en": "Early Moong harvest in 65 days offsets Tur's 150-day maturity window.",
+        "drought_hedge_benefit_mr": "तूर १५० दिवसांत तयार होईपर्यंत ६५ दिवसांत मूग काढणीस येऊन लवकर पैसा मिळवून देतो.",
+        "expected_ler": 1.28
+      }
+    }
+  ],
+  "eliminated_cards": [
+    {
+      "crop_id": "sugarcane",
+      "crop_name_en": "Sugarcane (Oos)",
+      "crop_name_mr": "ऊस",
+      "final_status": "RED",
+      "final_score": 21.0,
+      "rf_probability": 0.78,
+      "etc_16d_mm": 93.5,
+      "water_balance_mm": -42.0,
+      "eliminated_by_hydrology": true,
+      "decision_explanation_en": "Soil matches (78%), but 16-day water deficit (-42.0 mm) and 11-day dry spell exceed rainfed tolerance—high risk of crop stunting.",
+      "decision_explanation_mr": "जमीन योग्य असूनही पाण्याची मोठी तूट (-४२.० मिमी) आणि ११ दिवसांच्या पावसाच्या खंडामुळे ऊस पीक धोक्यात येऊ शकते.",
+      "mandi_market_name": "Latur APMC",
+      "mandi_modal_price_inr_qtl": 340.0,
+      "price_source": "apmc_offline_cache",
+      "est_net_profit_inr_per_acre": -8500.0,
+      "recommended_intercrop": null
+    },
+    {
+      "crop_id": "soybean",
+      "crop_name_en": "Soybean",
+      "crop_name_mr": "सोयाबीन",
+      "final_status": "RED",
+      "final_score": 38.5,
+      "rf_probability": 0.85,
+      "etc_16d_mm": 80.1,
+      "water_balance_mm": -28.6,
+      "eliminated_by_hydrology": true,
+      "decision_explanation_en": "High soil suitability (85%), but shallow roots face severe water deficit (-28.6 mm) across the 11-day dry spell.",
+      "decision_explanation_mr": "जमीन अनुकूल (८५%) असली तरी उथळ मुळांमुळे ११ दिवसांच्या कोरड्या टप्प्यात सोयाबीनला पाण्याचा तीव्र ताण बसेल.",
+      "mandi_market_name": "Latur APMC",
+      "mandi_modal_price_inr_qtl": 5708.0,
+      "price_source": "apmc_offline_cache",
+      "est_net_profit_inr_per_acre": 5100.0,
+      "recommended_intercrop": null
+    }
+  ],
+  "vernacular": {
+    "summary_text_mr": "लातूरसाठी पुढील १६ दिवसांत पावसाचा खंड असल्याने ऊस आणि सोयाबीन टाळा. बाजरी आणि मूग (२:१ आंतरपीक) पेरणी करणे सर्वात सुरक्षित आणि फायदेशीर ठरेल.",
+    "audio_file_path": null,
+    "ivr_menu_script_mr": [
+      "नमस्कार, कृषी-जल मध्ये आपले स्वागत आहे.",
+      "तुमचा पिन कोड ४१३५१२ (लातूर) नोंदवला गेला आहे.",
+      "कोरडवाहू शेतीसाठी १ दाबा, संरक्षित विहिरीसाठी २ दाबा.",
+      "सल्ला: पावसाचा खंड लक्षात घेता बाजरी अधिक मूग (२:१) आंतरपीक पेरा."
+    ]
+  },
+  "telemetry": {
+    "run_id": "lat01-demo",
+    "timestamp_utc": "2026-12-11T09:00:00Z",
+    "tier_latencies_ms": {
+      "tier1_ms": 412.5,
+      "tier2_ms": 18.2,
+      "tier3_ms": 284.6,
+      "tier4_ms": 95.1,
+      "total_ms": 810.4
+    },
+    "fallback_flags": [],
+    "crops_eliminated_count": 2
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "source": "IMD 30-Year District Climatological Normals (1991-2020 Reference)",
+    "purpose": "Offline fallback when Open-Meteo API is unreachable + seasonal anomaly baseline"
+  },
+  "districts": {
+    "Latur": {
+      "annual_normal_rain_mm": 801.0,
+      "monthly": {
+        "1":  {"rain_mm": 3.0,   "et0_daily_mm": 4.2, "t_max_c": 30.1, "t_min_c": 14.5},
+        "2":  {"rain_mm": 4.0,   "et0_daily_mm": 5.1, "t_max_c": 33.0, "t_min_c": 16.8},
+        "3":  {"rain_mm": 12.0,  "et0_daily_mm": 6.2, "t_max_c": 36.8, "t_min_c": 20.5},
+        "4":  {"rain_mm": 16.0,  "et0_daily_mm": 7.1, "t_max_c": 39.5, "t_min_c": 23.8},
+        "5":  {"rain_mm": 32.0,  "et0_daily_mm": 7.6, "t_max_c": 40.2, "t_min_c": 25.1},
+        "6":  {"rain_mm": 161.0, "et0_daily_mm": 5.6, "t_max_c": 34.4, "t_min_c": 23.2},
+        "7":  {"rain_mm": 231.0, "et0_daily_mm": 4.4, "t_max_c": 30.5, "t_min_c": 22.0},
+        "8":  {"rain_mm": 229.0, "et0_daily_mm": 4.2, "t_max_c": 29.8, "t_min_c": 21.5},
+        "9":  {"rain_mm": 180.0, "et0_daily_mm": 4.5, "t_max_c": 30.9, "t_min_c": 21.4},
+        "10": {"rain_mm": 78.0,  "et0_daily_mm": 4.7, "t_max_c": 31.6, "t_min_c": 19.6},
+        "11": {"rain_mm": 22.0,  "et0_daily_mm": 4.3, "t_max_c": 30.2, "t_min_c": 16.2},
+        "12": {"rain_mm": 5.0,   "et0_daily_mm": 4.0, "t_max_c": 29.4, "t_min_c": 14.0}
+      }
+    },
+    "Beed": {
+      "annual_normal_rain_mm": 666.0,
+      "monthly": {
+        "6": {"rain_mm": 132.0, "et0_daily_mm": 5.8, "t_max_c": 34.8, "t_min_c": 23.4},
+        "7": {"rain_mm": 154.0, "et0_daily_mm": 4.6, "t_max_c": 31.0, "t_min_c": 22.1},
+        "8": {"rain_mm": 148.0, "et0_daily_mm": 4.4, "t_max_c": 30.2, "t_min_c": 21.6},
+        "9": {"rain_mm": 162.0, "et0_daily_mm": 4.6, "t_max_c": 31.2, "t_min_c": 21.4},
+        "10": {"rain_mm": 58.0, "et0_daily_mm": 4.8, "t_max_c": 32.0, "t_min_c": 19.4}
+      }
+    },
+    "Dharashiv": {
+      "annual_normal_rain_mm": 730.0,
+      "monthly": {
+        "6": {"rain_mm": 145.0, "et0_daily_mm": 5.7, "t_max_c": 34.5, "t_min_c": 23.0},
+        "7": {"rain_mm": 175.0, "et0_daily_mm": 4.5, "t_max_c": 30.6, "t_min_c": 21.8},
+        "8": {"rain_mm": 168.0, "et0_daily_mm": 4.3, "t_max_c": 29.9, "t_min_c": 21.4},
+        "9": {"rain_mm": 172.0, "et0_daily_mm": 4.5, "t_max_c": 30.8, "t_min_c": 21.2},
+        "10": {"rain_mm": 64.0, "et0_daily_mm": 4.7, "t_max_c": 31.5, "t_min_c": 19.5}
+      }
+    },
+    "Solapur": {
+      "annual_normal_rain_mm": 545.0,
+      "monthly": {
+        "6": {"rain_mm": 102.0, "et0_daily_mm": 6.1, "t_max_c": 35.2, "t_min_c": 23.5},
+        "7": {"rain_mm": 108.0, "et0_daily_mm": 5.0, "t_max_c": 31.8, "t_min_c": 22.3},
+        "8": {"rain_mm": 112.0, "et0_daily_mm": 4.8, "t_max_c": 31.2, "t_min_c": 21.9},
+        "9": {"rain_mm": 152.0, "et0_daily_mm": 4.8, "t_max_c": 31.9, "t_min_c": 21.6},
+        "10": {"rain_mm": 62.0, "et0_daily_mm": 4.9, "t_max_c": 32.4, "t_min_c": 20.1}
+      }
+    },
+    "Jalna": {
+      "annual_normal_rain_mm": 688.0,
+      "monthly": {
+        "6": {"rain_mm": 138.0, "et0_daily_mm": 5.8, "t_max_c": 34.7, "t_min_c": 23.3},
+        "7": {"rain_mm": 168.0, "et0_daily_mm": 4.5, "t_max_c": 30.8, "t_min_c": 22.0},
+        "8": {"rain_mm": 162.0, "et0_daily_mm": 4.3, "t_max_c": 30.0, "t_min_c": 21.5},
+        "9": {"rain_mm": 155.0, "et0_daily_mm": 4.6, "t_max_c": 31.1, "t_min_c": 21.3},
+        "10": {"rain_mm": 52.0, "et0_daily_mm": 4.8, "t_max_c": 32.1, "t_min_c": 19.3}
+      }
+    },
+    "Ahilyanagar": {
+      "annual_normal_rain_mm": 578.0,
+      "monthly": {
+        "6": {"rain_mm": 112.0, "et0_daily_mm": 5.9, "t_max_c": 34.2, "t_min_c": 22.8},
+        "7": {"rain_mm": 118.0, "et0_daily_mm": 4.7, "t_max_c": 30.4, "t_min_c": 21.6},
+        "8": {"rain_mm": 106.0, "et0_daily_mm": 4.5, "t_max_c": 29.8, "t_min_c": 21.2},
+        "9": {"rain_mm": 154.0, "et0_daily_mm": 4.6, "t_max_c": 30.7, "t_min_c": 20.9},
+        "10": {"rain_mm": 68.0, "et0_daily_mm": 4.7, "t_max_c": 31.6, "t_min_c": 19.0}
+      }
+    },
+    "Akola": {
+      "annual_normal_rain_mm": 795.0,
+      "monthly": {
+        "6": {"rain_mm": 148.0, "et0_daily_mm": 6.2, "t_max_c": 36.5, "t_min_c": 25.0},
+        "7": {"rain_mm": 224.0, "et0_daily_mm": 4.5, "t_max_c": 31.4, "t_min_c": 23.2},
+        "8": {"rain_mm": 210.0, "et0_daily_mm": 4.2, "t_max_c": 30.5, "t_min_c": 22.7},
+        "9": {"rain_mm": 142.0, "et0_daily_mm": 4.7, "t_max_c": 32.1, "t_min_c": 22.4},
+        "10": {"rain_mm": 48.0, "et0_daily_mm": 4.9, "t_max_c": 33.2, "t_min_c": 19.8}
+      }
+    },
+    "Pune": {
+      "annual_normal_rain_mm": 722.0,
+      "monthly": {
+        "6": {"rain_mm": 135.0, "et0_daily_mm": 5.1, "t_max_c": 31.8, "t_min_c": 22.6},
+        "7": {"rain_mm": 185.0, "et0_daily_mm": 3.9, "t_max_c": 28.2, "t_min_c": 21.5},
+        "8": {"rain_mm": 142.0, "et0_daily_mm": 3.8, "t_max_c": 27.9, "t_min_c": 21.0},
+        "9": {"rain_mm": 156.0, "et0_daily_mm": 4.2, "t_max_c": 29.4, "t_min_c": 20.8},
+        "10": {"rain_mm": 76.0, "et0_daily_mm": 4.5, "t_max_c": 31.2, "t_min_c": 19.1}
+      }
+    }
+  }
+}

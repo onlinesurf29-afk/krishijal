@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "market": "Latur APMC",
+    "season": "Kharif Marketing Season 2026-27",
+    "unit": "INR_per_quintal",
+    "source": "CCEA Kharif 2026-27 MSP & Latur APMC Modal Cache"
+  },
+  "prices": {
+    "bajra":     {"modal_price_inr_qtl": 2900.0, "msp_2026_27_inr_qtl": 2900.0},
+    "jowar":     {"modal_price_inr_qtl": 4023.0, "msp_2026_27_inr_qtl": 4023.0},
+    "moong":     {"modal_price_inr_qtl": 8780.0, "msp_2026_27_inr_qtl": 8780.0},
+    "urad":      {"modal_price_inr_qtl": 8200.0, "msp_2026_27_inr_qtl": 8200.0},
+    "tur":       {"modal_price_inr_qtl": 8450.0, "msp_2026_27_inr_qtl": 8450.0},
+    "soybean":   {"modal_price_inr_qtl": 5708.0, "msp_2026_27_inr_qtl": 5708.0},
+    "cotton":    {"modal_price_inr_qtl": 8267.0, "msp_2026_27_inr_qtl": 8267.0},
+    "sugarcane": {"modal_price_inr_qtl": 340.0,  "msp_2026_27_inr_qtl": 340.0}
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "Latur": {
+    "district_mr": "लातूर",
+    "region": "Marathwada",
+    "latitude": 18.39721,
+    "longitude": 76.56784,
+    "elevation_m": 636,
+    "apmc_market": "Latur APMC",
+    "default_soil_awc_mm": 90.0,
+    "pilot_anchor": true
+  },
+  "Beed": {
+    "district_mr": "बीड",
+    "region": "Marathwada",
+    "latitude": 18.9891,
+    "longitude": 75.7601,
+    "elevation_m": 515,
+    "apmc_market": "Beed APMC",
+    "default_soil_awc_mm": 85.0,
+    "pilot_anchor": false
+  },
+  "Dharashiv": {
+    "district_mr": "धाराशिव",
+    "region": "Marathwada",
+    "latitude": 18.1860,
+    "longitude": 76.0419,
+    "elevation_m": 653,
+    "apmc_market": "Dharashiv APMC",
+    "default_soil_awc_mm": 85.0,
+    "pilot_anchor": false
+  },
+  "Solapur": {
+    "district_mr": "सोलापूर",
+    "region": "Western Maharashtra",
+    "latitude": 17.6599,
+    "longitude": 75.9064,
+    "elevation_m": 457,
+    "apmc_market": "Solapur APMC",
+    "default_soil_awc_mm": 80.0,
+    "pilot_anchor": false
+  },
+  "Jalna": {
+    "district_mr": "जालना",
+    "region": "Marathwada",
+    "latitude": 19.8347,
+    "longitude": 75.8816,
+    "elevation_m": 508,
+    "apmc_market": "Jalna APMC",
+    "default_soil_awc_mm": 90.0,
+    "pilot_anchor": false
+  },
+  "Ahilyanagar": {
+    "district_mr": "अहिल्यानगर",
+    "region": "Western Maharashtra",
+    "latitude": 19.0948,
+    "longitude": 74.7480,
+    "elevation_m": 649,
+    "apmc_market": "Ahilyanagar APMC",
+    "default_soil_awc_mm": 85.0,
+    "pilot_anchor": false
+  },
+  "Akola": {
+    "district_mr": "अकोला",
+    "region": "Vidarbha",
+    "latitude": 20.7002,
+    "longitude": 77.0082,
+    "elevation_m": 282,
+    "apmc_market": "Akola APMC",
+    "default_soil_awc_mm": 100.0,
+    "pilot_anchor": false
+  },
+  "Pune": {
+    "district_mr": "पुणे",
+    "region": "Western Maharashtra",
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "elevation_m": 560,
+    "apmc_market": "Pune APMC",
+    "default_soil_awc_mm": 95.0,
+    "pilot_anchor": false
+  }
+}
