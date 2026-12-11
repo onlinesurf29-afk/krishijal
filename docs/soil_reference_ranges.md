@@ -115,3 +115,23 @@ Source URL: https://doi.org/10.20546/ijcmas.2020.902.352
 Limitation: These are observed nutrient ranges in cotton-growing soils, not crop-specific optimal thresholds. The abstract does not provide a pH range.
 
 Project status: Regional soil research identified. Optimal threshold verification remains pending.
+
+
+11. Moong (Green Gram) – Latur Research (2023)
+
+Reference: Boradkar, S. G. et al. (2023). Effect of iron and zinc application on growth, yield and quality of green gram (Vigna radiata L.) in Inceptisol. The Pharma Innovation Journal, 12(3), 1663–1669.
+
+Study location: Research Farm, Department of Soil Science and Agricultural Chemistry, College of Agriculture, Latur. Kharif 2021.
+
+Reported initial soil values:
+
+- Available N: 232.55 kg/ha
+- Available P: 13.98 kg/ha
+- Available K: 416.45 kg/ha
+- Soil reaction: Moderately alkaline (exact pH value not reported)
+
+Source URL: https://www.thepharmajournal.com/archives/2023/vol12issue3/PartP/12-3-30-518.pdf
+
+Limitation: These values describe one experimental field, not a crop-wide observed range or optimal threshold.
+
+Project status: Regional Moong soil research identified. Independent optimal-threshold verification remains pending.
