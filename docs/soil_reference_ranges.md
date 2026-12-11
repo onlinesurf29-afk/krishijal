@@ -42,3 +42,22 @@ sugarcane| 180–280| 70–115| 200–350| 6.5–8.0
 6. Important Note
 
 These ranges are project reference values, not independently verified ICAR recommendations. They must not be treated as measured field observations or used alone to claim scientific validation of the crop recommendation model.
+
+
+7. Official ICAR Reference – Kharif Agro-Advisories 2025
+
+Source: Indian Council of Agricultural Research (ICAR).
+
+Official document: ICAR Kharif Agro-Advisories for Farmers 2025.
+
+Official URL: https://icar.gov.in/en/icar-kharif-agro-advisories-farmers-2025-0
+
+Relevant information:
+
+- Pigeonpea: Crop management, soil conditions and fertilizer recommendations.
+- Soybean: Fertilizer recommendation of 50:75:40 kg NPK/ha in the Maharashtra advisory.
+
+Important limitation:
+These are crop-management and fertilizer recommendations. They are not direct evidence for the optimal available soil N, P and K ranges recorded in this project's JSON.
+
+Reference ranges remain pending independent scientific verification.
