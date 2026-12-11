@@ -75,3 +75,24 @@ Limitation:
 Fertilizer application rates are not equivalent to available soil nutrient concentrations. Therefore, these values cannot directly validate the project's N, P and K reference ranges.
 
 Project status: Partial reference verification completed. Further soil nutrient verification required.
+
+
+9. Soybean – Marathwada Soil Research
+
+Reference: Malode, K. R., Patil, V. D., and Lakhe, S. R. (2022). Physical and Chemical Properties of Soybean-growing Soil in Different Agro-ecological Zones of Marathwada Region. AGROPEDOLOGY, 30(2), 112–117.
+
+Study locations: Latur, Osmanabad, Beed, Nanded and Parbhani.
+
+Study sample: 9 soil profiles.
+
+Reported available soil nutrient ranges:
+
+- Available N: 37.60–334.80 kg/ha
+- Available P: 1.00–27.10 kg/ha
+- Available K: 224.90–583.80 kg/ha
+
+Limitation: These are observed soil nutrient ranges, not crop-specific optimal thresholds. They must not be used directly to replace the project's soybean reference ranges.
+
+Project status: Relevant regional scientific evidence found. Optimal threshold verification remains pending.
+
+Source URL: https://epubs.icar.org.in/index.php/Agropedology/article/view/128797
