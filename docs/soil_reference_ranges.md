@@ -61,3 +61,17 @@ Important limitation:
 These are crop-management and fertilizer recommendations. They are not direct evidence for the optimal available soil N, P and K ranges recorded in this project's JSON.
 
 Reference ranges remain pending independent scientific verification.
+
+
+8. Pigeonpea – ICAR Maharashtra Advisory 2025
+
+Source: ICAR Kharif Agro-Advisories for Farmers 2025.
+
+- Suitable soil: Well-drained black cotton soil.
+- Recommended soil pH: 7.0–8.5.
+- Fertilizer recommendation: 25–30 kg N, 40–50 kg P₂O₅ and 30 kg K₂O per hectare.
+
+Limitation:
+Fertilizer application rates are not equivalent to available soil nutrient concentrations. Therefore, these values cannot directly validate the project's N, P and K reference ranges.
+
+Project status: Partial reference verification completed. Further soil nutrient verification required.
