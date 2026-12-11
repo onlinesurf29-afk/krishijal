@@ -153,3 +153,25 @@ Source URL: https://www.scinovex.com/articles/W4407750847
 Limitation: These values describe one experimental field, not a crop-wide observed range or optimal threshold.
 
 Project status: Regional Urad soil research identified. Independent optimal-threshold verification remains pending.
+
+
+13. Tur (Pigeon Pea) – Latur District Soil Survey (2025)
+
+Reference: Mendke, S. G. et al. (2025). Assessment of the Nutritional Status of Pigeon Pea Growing Soils of Latur and its Adjacent Tahsil by Soil and Plant Analysis. International Journal of Research in Agronomy, 8(9S), 10–17.
+
+Study period: 2024–2025 growing season.
+
+Study coverage: Soil and leaf samples collected from 20 villages across four tahsils of Latur district.
+
+Reported values for Ausa Tahsil:
+
+- Available N: 146–348 kg/ha
+- Available P: 2.38–19.72 kg/ha
+- Available K: 44–936.8 kg/ha
+- Soil pH: 7.0–8.1
+
+Source URL: https://doi.org/10.33545/2618060X.2025.v8.i9Sa.3708
+
+Limitation: These are observed regional soil ranges, not crop-specific optimal thresholds. The listed values are specifically for Ausa Tahsil.
+
+Project status: Regional Tur soil research identified. Independent optimal-threshold verification remains pending.
