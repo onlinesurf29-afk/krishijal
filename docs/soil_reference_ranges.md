@@ -135,3 +135,21 @@ Source URL: https://www.thepharmajournal.com/archives/2023/vol12issue3/PartP/12-
 Limitation: These values describe one experimental field, not a crop-wide observed range or optimal threshold.
 
 Project status: Regional Moong soil research identified. Independent optimal-threshold verification remains pending.
+
+
+12. Urad (Black Gram) – Latur Research (2022)
+
+Reference: Use of Growth Regulators & Foliar Spray of Nutrients in Black Gram (Vigna mungo L.), field experiment conducted at College of Agriculture, Latur, Maharashtra, during Kharif 2022.
+
+Reported initial soil values:
+
+- Available N: 125.3 kg/ha
+- Available P: 18.2 kg/ha
+- Available K: 498.58 kg/ha
+- pH: 7.8
+
+Source URL: https://www.scinovex.com/articles/W4407750847
+
+Limitation: These values describe one experimental field, not a crop-wide observed range or optimal threshold.
+
+Project status: Regional Urad soil research identified. Independent optimal-threshold verification remains pending.
