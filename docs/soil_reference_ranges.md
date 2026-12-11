@@ -96,3 +96,22 @@ Limitation: These are observed soil nutrient ranges, not crop-specific optimal t
 Project status: Relevant regional scientific evidence found. Optimal threshold verification remains pending.
 
 Source URL: https://epubs.icar.org.in/index.php/Agropedology/article/view/128797
+
+
+10. Cotton – Nanded District Soil Research (2020)
+
+Reference: Ghode, M. K. et al. (2020). Vertical Distribution of Available Macro and Micronutrients in Cotton Growing Soils of Nanded District, Maharashtra, India. International Journal of Current Microbiology and Applied Sciences, 9(2), 3059–3064.
+
+Study sample: Seven representative soil profiles.
+
+Reported available soil nutrient ranges:
+
+- Available N: 75.26–225.79 kg/ha
+- Available P: 3.5–17.92 kg/ha
+- Available K: 197.6–535.3 kg/ha
+
+Source URL: https://doi.org/10.20546/ijcmas.2020.902.352
+
+Limitation: These are observed nutrient ranges in cotton-growing soils, not crop-specific optimal thresholds. The abstract does not provide a pH range.
+
+Project status: Regional soil research identified. Optimal threshold verification remains pending.
