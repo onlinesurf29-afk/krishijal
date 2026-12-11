@@ -1,1 +1,44 @@
+Soil Reference Ranges – KrishiJal
 
+1. Purpose
+
+This document records the crop-wise soil reference ranges currently available in "data/domain/latur_crops.json".
+
+These ranges are intended for project reference and further agronomic verification.
+
+2. Crop-wise Soil Reference Ranges
+
+Crop ID| N| P| K| pH
+bajra| 60–120| 25–50| 120–220| 6.5–8.2
+jowar| 70–130| 30–55| 130–240| 6.5–8.3
+moong| 20–50| 35–60| 120–200| 6.2–7.8
+urad| 20–50| 35–60| 120–210| 6.2–7.8
+tur| 25–60| 40–70| 140–240| 6.5–8.0
+soybean| 30–75| 50–80| 150–260| 6.0–7.6
+cotton| 80–150| 40–70| 180–320| 6.5–8.2
+sugarcane| 180–280| 70–115| 200–350| 6.5–8.0
+
+3. Data Source
+
+- Current project reference: "data/domain/latur_crops.json"
+- Reference section: "icar_optimal_soil"
+- Independent verification against original ICAR publications is still pending.
+
+4. Unit Verification
+
+- N, P and K units: Pending independent verification.
+- pH: Dimensionless measurement.
+- Do not assume N, P and K are kg/ha until the original source confirms the units.
+
+5. Dataset Status
+
+- Target crops: 8
+- Planned records per crop: 250
+- Planned total: 2,000
+- Verified real field records: Pending
+- Synthetic records: Not generated; awaiting team approval.
+- Kaggle dataset: Reviewed for exploratory comparison only; not merged into the production dataset.
+
+6. Important Note
+
+These ranges are project reference values, not independently verified ICAR recommendations. They must not be treated as measured field observations or used alone to claim scientific validation of the crop recommendation model.
