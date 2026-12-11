@@ -196,3 +196,48 @@ Source URL: https://www.ijcmas.com/special/6/Sunil%20P.%20Arshewar%2C%20et%20al.
 Limitation: These values describe one experimental field, not a crop-wide observed range or optimal threshold. Exact available phosphorus value is not reported in the abstract.
 
 Project status: Regional Bajra soil research identified. Independent optimal-threshold verification remains pending.
+
+
+
+15. Jowar (Sorghum) – Latur Research (2025)
+
+Reference: Yewale, R. D. et al. (2025). Growth and Yield of Fodder Sorghum (Sorghum bicolor L.) as Influenced by Nutrient Management Practices. International Journal of Research in Agronomy, 8(8), 1042–1044.
+
+Study location: Experimental Farm, Agronomy Section, College of Agriculture, Latur, Maharashtra. Kharif 2024.
+
+Reported initial soil values:
+
+- Available N: 137.98 kg/ha
+- Available P: 9.65 kg/ha
+- Available K: 1045.60 kg/ha
+- Soil pH: 7.35
+
+Source URL: https://doi.org/10.33545/2618060X.2025.v8.i8o.3691
+
+Limitation: These values describe one fodder sorghum experimental field, not a crop-wide observed range or optimal threshold. Fodder sorghum findings should not automatically be treated as grain Jowar thresholds.
+
+Project status: Regional Sorghum soil research identified. Independent optimal-threshold verification remains pending.
+
+
+16. Sugarcane – Ambajogai Soil Research (2014)
+
+Reference 1: Bankar, R. T. et al. (2014). Status of Available Nutrients in Sugarcane Growing Soils from Ambajogai (Maharashtra State). BIOINFOLET, 11(4a), 1085–1086.
+
+Reported available soil nutrient ranges:
+
+- Available N: 56.44–487.16 kg/ha
+- Available P: 1.14–30.55 kg/ha
+- Available K: 110.88–842.60 kg/ha
+
+Reference 2: Bankar, R. T. et al. (2014). Physico-chemical Properties of the Soils at Ambajogai from Sugarcane Growing Area. BIOINFOLET, 11(4b), 1128–1129.
+
+Reported soil pH: 6.7–8.8.
+
+Source URLs:
+
+- https://indianjournals.com/article/bil-11-4a-027
+- https://indianjournals.com/article/bil-11-4b-008
+
+Limitation: These are observed regional soil ranges, not crop-specific optimal thresholds. NPK and pH values are taken from two separate studies.
+
+Project status: Regional Sugarcane soil research identified. Independent optimal-threshold verification remains pending.
