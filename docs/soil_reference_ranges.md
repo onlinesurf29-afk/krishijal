@@ -175,3 +175,24 @@ Source URL: https://doi.org/10.33545/2618060X.2025.v8.i9Sa.3708
 Limitation: These are observed regional soil ranges, not crop-specific optimal thresholds. The listed values are specifically for Ausa Tahsil.
 
 Project status: Regional Tur soil research identified. Independent optimal-threshold verification remains pending.
+
+
+
+14. Bajra (Pearl Millet) – Latur Research (2018)
+
+Reference: Arshewar, S. P. et al. (2018). Effect of Nitrogen and Zinc on Growth, Yield and Economics of Pearl Millet (Pennisetum glaucum L.). International Journal of Current Microbiology and Applied Sciences, Special Issue-6, 2246–2253.
+
+Study location: Experimental Farm, Agronomy Section, College of Agriculture, Latur, Maharashtra.
+
+Reported initial soil characteristics:
+
+- Available N: 118.86 kg/ha
+- Available P: Medium (exact numerical value not reported)
+- Available K: 485.89 kg/ha
+- Soil pH: 7.8 (slightly alkaline)
+
+Source URL: https://www.ijcmas.com/special/6/Sunil%20P.%20Arshewar%2C%20et%20al.pdf
+
+Limitation: These values describe one experimental field, not a crop-wide observed range or optimal threshold. Exact available phosphorus value is not reported in the abstract.
+
+Project status: Regional Bajra soil research identified. Independent optimal-threshold verification remains pending.
