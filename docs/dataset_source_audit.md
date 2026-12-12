@@ -58,3 +58,22 @@ Reason:
 NPK units are inconsistently reported across secondary sources.
 Do not merge these records into the production dataset until
 original units and data provenance are verified.
+
+
+## 9. IndSoilSpec-Lab Dataset Audit
+
+- Source: Government of India Soil Health Card Web Map Service
+- Dataset size: 345,288 soil samples
+- Coverage: 28 states and 5 UTs
+- Available properties: pH, available N, P, K and other soil properties
+- Maharashtra coverage: Included
+- Crop-specific labels: Not listed in the dataset description
+- NPK units: Pending column-dictionary verification
+- Production acceptance: NOT APPROVED
+- Potential use: Regional soil nutrient analysis
+
+Limitations:
+- Crop labels are not confirmed.
+- NPK units must be checked from the original column dictionary.
+- Spatial coordinates are approximate query-window centroids,
+  not exact sampling locations.
