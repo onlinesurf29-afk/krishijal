@@ -88,3 +88,25 @@ Limitations:
 - NPK units verified: No
 - Crop-specific labels verified: No
 - Production acceptance: NOT APPROVED
+
+
+## 10. Maharashtra Soil Health Data Audit
+
+- Source: Ministry of Agriculture and Farmers Welfare
+- Dataset page: https://dataful.in/datasets/24076
+- Records: 818,017
+- Columns: 22
+- N unit: kg/ha
+- P unit: kg/ha
+- K unit: kg/ha
+- pH: Available
+- Location fields: District, Village, Latitude, Longitude
+- Crop-specific labels: Not available
+- Data quality: Requires screening
+- Production acceptance: NOT APPROVED
+- Potential use: Regional soil analysis
+
+Limitations:
+- Crop labels are missing.
+- Some records contain quality warnings.
+- Actual crop association cannot be assumed from village names.
