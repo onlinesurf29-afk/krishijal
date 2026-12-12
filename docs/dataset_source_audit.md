@@ -110,3 +110,15 @@ Limitations:
 - Crop labels are missing.
 - Some records contain quality warnings.
 - Actual crop association cannot be assumed from village names.
+
+
+### Verified Column Metadata
+
+- nitrogen_kg_per_hectare: 780,440 non-null
+- phosphorous_kg_per_hectare: 784,730 non-null
+- potassium_kg_per_hectare: 784,769 non-null
+- ph: 817,479 non-null
+- NPK units confirmed: kg/ha
+- Crop labels: Not available
+- Full CSV quality screening: Pending
+- Final model training acceptance: NOT APPROVED
