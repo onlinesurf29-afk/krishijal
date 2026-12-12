@@ -77,3 +77,14 @@ Limitations:
 - NPK units must be checked from the original column dictionary.
 - Spatial coordinates are approximate query-window centroids,
   not exact sampling locations.
+
+
+### Additional Source Inspection
+
+- Master CSV: Available in archive description
+- Maharashtra state CSV: Listed in archive
+- Column dictionary: Listed in archive
+- Actual Maharashtra CSV inspected: Pending
+- NPK units verified: No
+- Crop-specific labels verified: No
+- Production acceptance: NOT APPROVED
