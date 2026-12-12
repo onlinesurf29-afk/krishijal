@@ -122,3 +122,43 @@ Limitations:
 - Crop labels: Not available
 - Full CSV quality screening: Pending
 - Final model training acceptance: NOT APPROVED
+## Dataset Source Audit Update — 12 December 2026
+
+### 1. Input File Availability
+
+| Dataset | Status |
+|---|---|
+| maharashtra_shc_unlabelled.csv | Not found |
+| real_study_crops.csv | Not found |
+| icar_semi_arid_crops.csv | Existing file found |
+
+### 2. Script Inspection
+
+- Dataset builder script inspected.
+- Eight crop-specific ICAR_SHC_RULES entries reviewed.
+- Weak-supervision logic inspected.
+- Synthetic top-up generation logic inspected.
+- Synthetic records use the provenance label `synthetic_icar_range`.
+- Real study records are designed to be exported separately as `real_study`.
+
+### 3. Important Findings
+
+- Genuine Maharashtra SHC input CSV is currently unavailable in `data/raw/`.
+- Real study data is currently unavailable.
+- Existing output CSV has been detected, but its contents and provenance have not yet been validated.
+- Dataset generation must not be reported as completed without the required SHC input.
+
+### 4. Pending Actions
+
+1. Obtain and verify the genuine Maharashtra SHC dataset.
+2. Verify source attribution and units (N, P, K in kg/ha and pH).
+3. Cross-check crop thresholds against documented references.
+4. Generate the weak-supervision dataset.
+5. Validate record counts, labels and provenance.
+6. Commit and push the verified results.
+
+### 5. Audit Status
+
+**Status:** In Progress
+
+**Audit date:** 12 December 2026
