@@ -41,3 +41,20 @@ N,P,K,ph,crop_id
 ## 7. Current Status
 Source verification is in progress.
 Final dataset records have not yet been approved.
+
+
+## 8. Kaggle Crop Recommendation Dataset Audit
+
+- Records: 2,200
+- Crop classes: 22
+- Relevant labels: mungbean, blackgram, pigeonpeas, cotton
+- Available fields: N, P, K, ph
+- Unit verification: Pending
+- Original field-data provenance: Insufficiently documented
+- Production acceptance: NOT APPROVED
+- Permitted use: Exploratory comparison only
+
+Reason:
+NPK units are inconsistently reported across secondary sources.
+Do not merge these records into the production dataset until
+original units and data provenance are verified.
