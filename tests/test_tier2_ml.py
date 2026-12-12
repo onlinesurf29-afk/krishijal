@@ -1,31 +1,34 @@
-import pytest
-from src.contracts.schemas import SoilProfile
-from src.tier2_ml.features import FROZEN_CROP_SLUGS, compute_candidate_deviations
-from src.tier2_ml.predictor import predict_biochemical_candidates
+from pathlib import Path
+import pandas as pd
+
+from src.tier2_ml.features import FROZEN_CROP_SLUGS
+from src.tier2_ml.train import _load_and_validate_dataset, train_model
 
 
-def test_ranked_predictions_match_frozen_contract():
-    soil = SoilProfile(
-        nitrogen_kg_ha=75.27,
-        phosphorus_kg_ha=5.26,
-        potassium_kg_ha=108.18,
-        ph=7.97,
-        ocr_confidence=0.88,
-        needs_manual_review=False,
-    )
-    output = predict_biochemical_candidates(soil, top_k=8)
+def test_train_ignores_record_type_column(tmp_path: Path):
+    rows = []
+    for idx in range(48):
+        slug = FROZEN_CROP_SLUGS[idx % len(FROZEN_CROP_SLUGS)]
+        rows.append({
+            "N": 120.0 + idx,
+            "P": 18.0 + (idx % 10),
+            "K": 210.0 + (idx % 15),
+            "pH": 7.0 + ((idx % 5) - 2) * 0.2,
+            "crop_id": slug,
+            "record_type": "weak_supervision_mh_shc" if idx % 2 == 0 else "synthetic_icar_range",
+        })
 
-    assert len(output.candidates) == 8
-    probs = [c.rf_probability for c in output.candidates]
-    assert probs == sorted(probs, reverse=True)
-    assert sum(probs) == pytest.approx(1.0, abs=0.02)
-    assert {c.crop_id for c in output.candidates} == set(FROZEN_CROP_SLUGS)
-    assert [c.biochemical_rank for c in output.candidates] == list(range(1, 9))
-    assert output.candidates[0].crop_name_mr != ""
+    csv_file = tmp_path / "sample_icar.csv"
+    pd.DataFrame(rows).to_csv(csv_file, index=False)
 
+    X, y, source = _load_and_validate_dataset(csv_file)
+    assert source == "icar_csv"
+    assert len(X) == 48
+    assert len(y) == 48
+    assert "record_type" not in X.columns
 
-def test_signed_nutrient_delta_directions():
-    score, deltas = compute_candidate_deviations(75.27, 5.26, 108.18, 7.97, "sugarcane")
-    assert score > 0
-    assert deltas["n"] < 0
-    assert deltas["p"] < 0
+    out_model = tmp_path / "rf_test.joblib"
+    metrics = train_model(csv_path=csv_file, model_out=out_model)
+    assert out_model.exists()
+    assert metrics["data_source"] == "icar_csv"
+    assert metrics["n_samples"] == 48

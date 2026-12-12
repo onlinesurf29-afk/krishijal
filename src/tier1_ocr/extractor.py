@@ -10,6 +10,10 @@ from src.tier1_ocr.preprocess import preprocess_shc_image
 _READER: Optional[easyocr.Reader] = None
 
 DEVANAGARI_TO_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
+OXIDE_SUBSCRIPTS_TO_ASCII = str.maketrans("₂₅", "25")
+
+P2O5_TO_P_FACTOR = 2.29
+K2O_TO_K_FACTOR = 1.20
 
 AGRONOMIC_BOUNDS: Dict[str, Tuple[float, float]] = {
     "nitrogen_kg_ha": (0.0, 1000.0),
@@ -20,7 +24,6 @@ AGRONOMIC_BOUNDS: Dict[str, Tuple[float, float]] = {
     "ec_ds_m": (0.0, 20.0),
 }
 
-# Safe Latur medium-black fallback values used only if OCR fails to read a required field
 FALLBACK_DEFAULTS: Dict[str, float] = {
     "nitrogen_kg_ha": 180.0,
     "phosphorus_kg_ha": 15.0,
@@ -31,8 +34,8 @@ FALLBACK_DEFAULTS: Dict[str, float] = {
 LABEL_PATTERNS: Dict[str, str] = {
     "ph": r"(?:\b[pdb]?\s*h\b|सामू|साम)(?:\s*\(\s*p\s*h\s*\))?",
     "nitrogen_kg_ha": r"(?:available\s+nitrogen|nitrog\w*|नत्र|(?<!\w)n(?!\w))(?:\s*\(\s*n\s*\))?",
-    "phosphorus_kg_ha": r"(?:available\s+phosphorus|phosphor\w*|स्फुरद|(?<!\w)p(?!\s*h)(?!\w))(?:\s*\(\s*p\s*\))?",
-    "potassium_kg_ha": r"(?:available\s+potassium|potass\w*|पालाश|(?<!\w)k(?!\w))(?:\s*\(\s*k\s*\))?",
+    "phosphorus_kg_ha": r"(?:available\s+phosphorus|phosphor\w*|स्फुरद|p\s*_?\s*2\s*o\s*_?\s*5|(?<!\w)p(?!\s*h)(?!\w))(?:\s*\(\s*p(?:\s*_?\s*2\s*o\s*_?\s*5)?\s*\))?",
+    "potassium_kg_ha": r"(?:available\s+potassium|potass\w*|पालाश|k\s*_?\s*2\s*o|(?<!\w)k(?!\w))(?:\s*\(\s*k(?:\s*_?\s*2\s*o)?\s*\))?",
     "organic_carbon_pct": r"(?:organic\s+carbon|सेंद्रिय\s+कर्ब|(?<!\w)oc(?!\w))(?:\s*\(\s*oc\s*\))?",
     "ec_ds_m": r"(?:electrical\s+conductivity|क्षारता|(?<!\w)ec(?!\w))(?:\s*\(\s*ec\s*\))?",
 }
@@ -51,7 +54,7 @@ def _get_reader() -> easyocr.Reader:
 
 
 def _normalize_text(raw_text: str) -> str:
-    text = raw_text.translate(DEVANAGARI_TO_ASCII).lower()
+    text = raw_text.translate(DEVANAGARI_TO_ASCII).translate(OXIDE_SUBSCRIPTS_TO_ASCII).lower()
     text = re.sub(r"(\d),(\d)", r"\1.\2", text)
     return re.sub(r"\s+", " ", text).strip()
 
@@ -106,6 +109,46 @@ def _lookup_token_conf(raw_num: str, tokens: List[Tuple[str, float]], fallback: 
         if raw_num in tok_text:
             return tok_conf
     return fallback
+
+
+def _apply_oxide_conversion(
+    parsed: Dict[str, Optional[float]],
+    rows_with_tokens: List[Tuple[str, List[Tuple[str, float]]]],
+    full_text: str,
+    warnings: List[str],
+) -> None:
+    """Convert explicit P2O5 and K2O readings to elemental P and K when warranted."""
+    row_texts = [r_text for r_text, _ in rows_with_tokens]
+
+    p_val = parsed.get("phosphorus_kg_ha")
+    if p_val is not None and p_val > 20.0:
+        p_oxide_context = any(
+            re.search(r"(?:p\s*_?\s*2\s*o\s*_?\s*5|phosphor\w*\s*\(\s*p2o5\s*\))", ctx, flags=re.IGNORECASE)
+            for ctx in row_texts + [full_text]
+        )
+        if p_oxide_context:
+            converted_p = round(p_val / P2O5_TO_P_FACTOR, 2)
+            low, high = AGRONOMIC_BOUNDS["phosphorus_kg_ha"]
+            if low <= converted_p <= high:
+                parsed["phosphorus_kg_ha"] = converted_p
+                warnings.append(
+                    f"Converted P2O5 ({p_val:.2f}) -> elemental P ({converted_p:.2f}) using /{P2O5_TO_P_FACTOR}."
+                )
+
+    k_val = parsed.get("potassium_kg_ha")
+    if k_val is not None and k_val > 60.0:
+        k_oxide_context = any(
+            re.search(r"(?:k\s*_?\s*2\s*o|potass\w*\s*\(\s*k2o\s*\))", ctx, flags=re.IGNORECASE)
+            for ctx in row_texts + [full_text]
+        )
+        if k_oxide_context:
+            converted_k = round(k_val / K2O_TO_K_FACTOR, 2)
+            low, high = AGRONOMIC_BOUNDS["potassium_kg_ha"]
+            if low <= converted_k <= high:
+                parsed["potassium_kg_ha"] = converted_k
+                warnings.append(
+                    f"Converted K2O ({k_val:.2f}) -> elemental K ({converted_k:.2f}) using /{K2O_TO_K_FACTOR}."
+                )
 
 
 def _parse_fields(
@@ -174,6 +217,7 @@ def extract_soil_profile(image_bytes: bytes, debug: bool = False) -> SoilProfile
         print("-------------------------\n")
 
     parsed, value_confs = _parse_fields(rows_with_tokens, full_text)
+    _apply_oxide_conversion(parsed, rows_with_tokens, full_text, warnings)
 
     missing_core = False
     for field_name, default_val in FALLBACK_DEFAULTS.items():

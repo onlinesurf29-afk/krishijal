@@ -30,6 +30,8 @@ from src.tier2_ml.features import (
 DATASET_PATH = Path("data/raw/icar_semi_arid_crops.csv")
 MODEL_OUT_PATH = Path("models/rf_crop_model.joblib")
 BENCHMARK_DIR = Path("benchmarks")
+REQUIRED_SOIL_COLS = ["n", "p", "k", "ph"]
+TARGET_CANDIDATES = ("crop_id", "crop", "label")
 
 
 def _bootstrap_from_icar_bounds(n_per_crop: int = 75) -> pd.DataFrame:
@@ -71,23 +73,31 @@ def _load_and_validate_dataset(csv_path: Path) -> Tuple[pd.DataFrame, pd.Series,
         df = _bootstrap_from_icar_bounds(n_per_crop=75)
         data_source = "latur_crops_icar_intervals"
 
-    target_col = next((c for c in ("crop_id", "crop", "label") if c in df.columns), None)
+    target_col = next((c for c in TARGET_CANDIDATES if c in df.columns), None)
     if target_col is None:
         raise ValueError(f"Dataset must contain 'crop_id', 'crop', or 'label'. Found: {list(df.columns)}")
 
-    required_soil = ["n", "p", "k", "ph"]
-    missing = [c for c in required_soil if c not in df.columns]
+    missing = [c for c in REQUIRED_SOIL_COLS if c not in df.columns]
     if missing:
         raise ValueError(f"Missing required soil columns: {missing}")
 
-    df = df.dropna(subset=required_soil + [target_col]).copy()
+    if "record_type" in df.columns:
+        prov_counts = df["record_type"].fillna("unspecified").astype(str).value_counts().to_dict()
+        print(f"Provenance summary (record_type, ignored in features): {prov_counts}")
+
+    selected_cols = REQUIRED_SOIL_COLS + [target_col]
+    df = df[selected_cols].dropna(subset=selected_cols).copy()
+    for col in REQUIRED_SOIL_COLS:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df.dropna(subset=selected_cols).copy()
+
     df[target_col] = df[target_col].astype(str).str.strip().str.lower()
 
     invalid_slugs = set(df[target_col].unique()) - set(FROZEN_CROP_SLUGS)
     if invalid_slugs:
         raise ValueError(f"Non-canonical crop slugs {invalid_slugs}. Allowed: {FROZEN_CROP_SLUGS}")
 
-    X = build_feature_dataframe(df[required_soil], crop_specs=specs)
+    X = build_feature_dataframe(df[REQUIRED_SOIL_COLS], crop_specs=specs)
     y = df[target_col]
     return X, y, data_source
 

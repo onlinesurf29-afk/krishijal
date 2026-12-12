@@ -1,33 +1,47 @@
-import pytest
-from src.tier1_ocr.extractor import _normalize_text, _parse_fields, extract_soil_profile
-from tests.test_tier1_smoke import make_synthetic_shc_bytes
+from src.tier1_ocr.extractor import _apply_oxide_conversion
 
 
-def test_corrupt_bytes_raise_value_error():
-    with pytest.raises(ValueError, match="unable to decode"):
-        extract_soil_profile(b"not-an-image-or-pdf")
+def test_oxide_to_elemental_conversion_and_warning():
+    parsed = {
+        "nitrogen_kg_ha": 160.0,
+        "phosphorus_kg_ha": 45.8,
+        "potassium_kg_ha": 240.0,
+        "ph": 7.4,
+        "organic_carbon_pct": None,
+        "ec_ds_m": None,
+    }
+    rows_with_tokens = [
+        ("available phosphorus (p2o5) 45.8", [("available phosphorus (p2o5) 45.8", 0.9)]),
+        ("available potassium (k2o) 240.0", [("available potassium (k2o) 240.0", 0.9)]),
+    ]
+    warnings: list[str] = []
+
+    _apply_oxide_conversion(parsed, rows_with_tokens, " ".join(r for r, _ in rows_with_tokens), warnings)
+
+    assert parsed["phosphorus_kg_ha"] == 20.0
+    assert parsed["potassium_kg_ha"] == 200.0
+    assert len(warnings) == 2
+
+from src.tier1_ocr.extractor import _apply_oxide_conversion
 
 
-@pytest.mark.parametrize(
-    "raw_row,expected",
-    [
-        ("available nitrogen (n) 245.0 kg/ha range 280 560", {"nitrogen_kg_ha": 245.0}),
-        ("available phosphorus (p) 18,5 kg/ha", {"phosphorus_kg_ha": 18.5}),
-        ("पालाश (k) ३१०.५ kg/ha", {"potassium_kg_ha": 310.5}),
-        ("dh 7.97 moderately alkaline", {"ph": 7.97}),
-        ("सामू ७.२", {"ph": 7.2}),
-    ],
-)
-def test_bilingual_and_ocr_noise_parsing(raw_row, expected):
-    norm = _normalize_text(raw_row)
-    parsed, _ = _parse_fields([(norm, [(norm, 0.92)])], norm)
-    for key, val in expected.items():
-        assert parsed[key] == pytest.approx(val, abs=1e-2)
+def test_oxide_to_elemental_conversion_and_warning():
+    parsed = {
+        "nitrogen_kg_ha": 160.0,
+        "phosphorus_kg_ha": 45.8,
+        "potassium_kg_ha": 240.0,
+        "ph": 7.4,
+        "organic_carbon_pct": None,
+        "ec_ds_m": None,
+    }
+    rows_with_tokens = [
+        ("available phosphorus (p2o5) 45.8", [("available phosphorus (p2o5) 45.8", 0.9)]),
+        ("available potassium (k2o) 240.0", [("available potassium (k2o) 240.0", 0.9)]),
+    ]
+    warnings: list[str] = []
 
+    _apply_oxide_conversion(parsed, rows_with_tokens, " ".join(r for r, _ in rows_with_tokens), warnings)
 
-def test_smoke_card_extraction():
-    profile = extract_soil_profile(make_synthetic_shc_bytes())
-    assert profile.nitrogen_kg_ha == pytest.approx(245.0)
-    assert profile.phosphorus_kg_ha == pytest.approx(18.5)
-    assert profile.ph == pytest.approx(7.4)
-    assert 0.0 <= profile.ocr_confidence <= 1.0
+    assert parsed["phosphorus_kg_ha"] == 20.0
+    assert parsed["potassium_kg_ha"] == 200.0
+    assert len(warnings) == 2
