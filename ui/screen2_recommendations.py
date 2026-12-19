@@ -85,40 +85,96 @@ def _draw_water_chart(response: KrishiJalResponse) -> None:
     rain, cumulative_etc = [], []
     total = 0.0
     for i, point in enumerate(daily):
-        day = point.day_date
-        if isinstance(day, str):
-            day = date.fromisoformat(day)
-        age = (day - sowing).days if sowing else i
-        kc = _kc_for_day(crop, age) if crop else .8
-        total += point.et0_mm * kc
-        rain.append(point.precipitation_mm)
-        cumulative_etc.append(round(total, 1))
+        fao = crop.get("fao56", {}) if crop else {}
+        kc_ini = float(fao.get("kc_ini", 0.40))
+        kc_mid = float(fao.get("kc_mid", 1.05))
+        kc_applied = round(max(0.25, min(1.45, (0.55 * kc_ini) + (0.45 * kc_mid))), 3)
+
+        rain, cumulative_etc = [], []
+        total = 0.0
+        for point in daily:
+           total += point.et0_mm * kc_applied
+           rain.append(max(0.0, float(point.precipitation_mm)))
+           cumulative_etc.append(round(total, 1))
+
+    max_rain = max(rain) if rain else 0.0
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     fig.add_bar(x=[p.day_date for p in daily], y=rain, name="Rainfall", marker_color="#60b5d1")
-    fig.add_scatter(x=[p.day_date for p in daily], y=cumulative_etc, name="Cumulative ETc", line={"color":"#d18a42","width":3}, secondary_y=True)
-    fig.update_layout(height=335, margin={"l":8,"r":8,"t":28,"b":20}, legend={"orientation":"h","y":1.12}, plot_bgcolor="white", paper_bgcolor="white")
-    fig.update_yaxes(title_text="Rainfall (mm)", secondary_y=False)
-    fig.update_yaxes(title_text="ETc (mm)", secondary_y=True)
+    fig.add_scatter(
+        x=[p.day_date for p in daily],
+        y=cumulative_etc,
+        name="Cumulative ETc",
+        line={"color": "#d18a42", "width": 3},
+        secondary_y=True,
+    )
+    fig.update_layout(
+        height=335,
+        margin={"l": 8, "r": 8, "t": 28, "b": 20},
+        legend={"orientation": "h", "y": 1.12},
+        plot_bgcolor="white",
+        paper_bgcolor="white",
+    )
+    fig.update_yaxes(
+        title_text="Rainfall (mm)",
+        secondary_y=False,
+        rangemode="tozero",
+        range=[0.0, max(10.0, max_rain * 1.25)],
+    )
+    fig.update_yaxes(title_text="ETc (mm)", secondary_y=True, rangemode="tozero")
     st.plotly_chart(fig, use_container_width=True)
-    st.caption(f"Cumulative ETc uses daily ET₀ × FAO-56 Kc for {first_crop}; this chart follows the bundled scenario dates.")
+    st.caption(
+        f"Cumulative ETc uses daily ET₀ × FAO-56 Kc for {first_crop} "
+        f"({daily[0].day_date} to {daily[-1].day_date})."
+    )
 
 
-def render_screen2(response: KrishiJalResponse, offline_mode: bool = True) -> None:
+def render_screen2(response: KrishiJalResponse, offline_mode: bool = False) -> None:
     marathi = st.session_state.get("language") == "मराठी"
     st.markdown("<div class='kj-step'>Step 2 of 3</div>", unsafe_allow_html=True)
     st.title("तुमच्या शेतासाठी पीक पर्याय" if marathi else "Crop choices for your farm")
-    st.caption("जमिनीचा मेळ, पुढील १६ दिवसांची पाण्याची गरज आणि हंगामी अंदाज." if marathi else "Soil fit, the next 16 days of water demand, and the seasonal outlook.")
-    st.warning("The weather, seasonal outlook and portfolio cards below come from the bundled Latur dry-spell mock fixture. The Tier 3 live/offline client is not merged yet.")
-    selected = "Offline IMD cache selected" if offline_mode else "Live weather selected"
+    st.caption(
+        "जमिनीचा मेळ, पुढील १६ दिवसांची पाण्याची गरज आणि हंगामी अंदाज."
+        if marathi
+        else "Soil fit, the 16-day crop water budget, and the seasonal outlook."
+    )
+
+    is_mock = response.telemetry.run_id == "lat01-demo"
     source = getattr(response.weather_source, "value", response.weather_source)
-    st.info(f"{selected} · Displaying fixture scenario (source tag in fixture: {source}).")
+    total_ms = response.telemetry.tier_latencies_ms.get("total_ms")
+    latency_txt = f" · Pipeline {total_ms:.0f} ms" if total_ms is not None else ""
+
+    if is_mock:
+        st.info("Showing starter Latur example. Submit your farm on Step 1 to run the live Tier 2 + Tier 3 pipeline.")
+    elif source == "imd_offline_cache":
+        st.info(
+            f"Offline IMD 30-year baseline active for {response.location.district} "
+            f"(sowing window: {response.location.sowing_date}){latency_txt}."
+        )
+    else:
+        st.success(
+            f"Live Tier 3 FAO-56 hydrology active · Source: {source} · "
+            f"{response.location.district} ({response.location.sowing_date}){latency_txt}."
+        )
+
     seasonal = response.seasonal_outlook
-    seasonal_text = f"EC46 {seasonal.ec46_6wk_precip_anomaly_pct:+.1f}% · SEAS5 {seasonal.seas5_seasonal_outlook.replace('_',' ')}"
+    if source == "imd_offline_cache":
+        tag_prefix = "IMD Baseline"
+    elif "historical archive" in seasonal.summary_en.lower():
+        tag_prefix = "Archive"
+    else:
+        tag_prefix = "EC46"
+    seasonal_text = f"{tag_prefix} {seasonal.ec46_6wk_precip_anomaly_pct:+.1f}% · {seasonal.seas5_seasonal_outlook.replace('_',' ')}"
     st.markdown(f"**Seasonal outlook:** {seasonal.summary_mr if marathi else seasonal.summary_en}")
 
-    left, right = st.columns([1.15,.85], gap="large")
+    left, right = st.columns([1.15, 0.85], gap="large")
     with left:
         st.subheader("शिफारस / Recommended" if marathi else "Recommended for consideration")
+        if not response.recommended_cards:
+            st.warning(
+                "या कोरड्या कालावधीत सर्व पिकांवर तीव्र पाण्याचा ताण आहे. संरक्षित पाणी किंवा पुढील पावसाची प्रतीक्षा करा."
+                if marathi
+                else "All crops face severe moisture stress under this dry window. Consider protective irrigation or waiting for sowing rain."
+            )
         for card in response.recommended_cards:
             _crop_card(card, seasonal_text, marathi)
         if response.eliminated_cards:
@@ -129,8 +185,15 @@ def render_screen2(response: KrishiJalResponse, offline_mode: bool = True) -> No
         st.subheader("16-day water picture")
         _draw_water_chart(response)
         st.markdown("#### Traffic lights")
-        st.markdown("**Green** lower projected water stress  \n**Amber** monitor moisture; consider the listed protective irrigation  \n**Red** eliminated in this dry-spell scenario")
-        if st.session_state.get("tier2_ran"):
-            st.caption("Tier 2 Random Forest probabilities were refreshed from the submitted soil values; hydrology and card status remain from the bundled fixture.")
+        st.markdown(
+            "**Green** lower projected water stress  \n"
+            "**Amber** monitor moisture; consider protective irrigation  \n"
+            "**Red** eliminated due to projected water deficit / dry spell"
+        )
+        if is_mock:
+            st.caption("Displaying bundled Latur demo scenario.")
         else:
-            st.caption("Tier 2 model was unavailable for this run; fixture scores remain in use.")
+            st.caption(
+                f"Live end-to-end run ({response.telemetry.run_id}): Tier 2 Random Forest soil scoring + "
+                f"Tier 3 FAO-56 root-zone water budget + Tier 4 Latur APMC economics."
+            )
