@@ -236,14 +236,28 @@ def render_screen1(root: Path) -> KrishiJalResponse | None:
                 soil_profile = _soil_from_values(values, "manual_override", confidence=0.0, needs_review=True)
             awc = float(presets.get_district(district_name).get("default_soil_awc_mm", 90.0))
         location = _make_location(district_name, irrigation_label, awc, acres, sowing_date)
-        mock = _read_fixture(root)
-        tier2, tier2_error = _run_tier2(soil_profile)
-        response = _with_user_input(mock, soil_profile, location, tier2)
-        st.session_state.tier2_error = tier2_error
-        st.session_state.tier2_ran = tier2 is not None
-        if tier2_error:
-            st.warning("Tier 2 prediction was unavailable. Showing the frozen Latur mock cards. Check the model artifact and dependencies.")
-        else:
-            st.session_state.tier2_candidates = tier2.candidates
-        return response
+        force_offline = bool(st.session_state.get("offline_mode", False))
+        try:
+            from src.pipeline.orchestrator import run_krishijal_pipeline
+
+            with st.spinner("पाण्याचे अंदाजपत्रक मोजत आहे..." if mr else "Running Tier 2 ML & Tier 3 FAO-56 water budget..."):
+                response = run_krishijal_pipeline(
+                    location=location,
+                    soil_profile=soil_profile,
+                    force_offline=force_offline,
+                    generate_audio=not force_offline,
+                )
+            st.session_state.tier2_error = None
+            st.session_state.tier2_ran = True
+            return response
+        except Exception as exc:
+            mock = _read_fixture(root)
+            tier2, tier2_error = _run_tier2(soil_profile)
+            response = _with_user_input(mock, soil_profile, location, tier2)
+            st.session_state.tier2_error = tier2_error or type(exc).__name__
+            st.session_state.tier2_ran = tier2 is not None
+            st.warning(
+                f"Live Tier 3 pipeline fallback triggered ({type(exc).__name__}). Showing bundled Latur scenario."
+            )
+            return response
     return None
