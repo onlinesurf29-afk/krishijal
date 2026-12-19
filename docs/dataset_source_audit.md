@@ -162,3 +162,44 @@ Limitations:
 **Status:** In Progress
 
 **Audit date:** 12 December 2026
+
+## Dataset Source Audit Update — 20 December 2026
+
+### 1. Rejected Pune SHC Mendeley Dataset
+
+*Source:* Vispute et al. (2026), CC BY 4.0.
+
+*Decision:* Rejected for model training.
+
+Reasons:
+- Phosphorus and Potassium values are categorical.
+- Records contain fertilizer targets rather than crop labels.
+- Dataset contains 1,653 records.
+- 1,375 exact duplicate records were reported.
+- Unique-record count requires further verification.
+
+Permitted use:
+- Supplementary reference for Maharashtra SHC nitrogen classification bands only.
+- Not accepted as a model-training dataset.
+
+### 2. Accepted Official SHC Dashboard Reference
+
+*Source:* Government of India, Soil Health Card Dashboard.
+
+*Location:* Latur, Beed and Jalna districts, Maharashtra.
+
+*Reported coverage:*
+- Total soil tests: 29,864.
+- District/block coverage: 29 blocks.
+- Data files: data/raw/shc_dashboard/
+
+*Decision:* Accepted as an aggregate distribution reference.
+
+Usage:
+- Supports stratified sampling against documented ICAR-IISS elemental NPK ranges.
+- Individual farmer records are not treated as publicly available training data.
+- Aggregate dashboard counts are not individual soil-test observations.
+
+*Limitation:* These aggregate counts do not establish crop-specific optimal nutrient ranges.
+
+*Status:* Source audit update documented; further validation pending.
