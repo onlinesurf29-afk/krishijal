@@ -8,6 +8,7 @@
     "phosphorus_kg_ha": 14.5,
     "potassium_kg_ha": 310.0,
     "ph": 7.8,
+    "ph_class": "Alkaline",
     "organic_carbon_pct": 0.58,
     "soil_awc_mm": 135.0
   },
@@ -20,6 +21,7 @@
     "phosphorus_kg_ha": 11.0,
     "potassium_kg_ha": 240.0,
     "ph": 7.6,
+    "ph_class": "Alkaline",
     "organic_carbon_pct": 0.46,
     "soil_awc_mm": 90.0
   },
@@ -32,6 +34,7 @@
     "phosphorus_kg_ha": 8.5,
     "potassium_kg_ha": 165.0,
     "ph": 7.2,
+    "ph_class": "Neutral",
     "organic_carbon_pct": 0.35,
     "soil_awc_mm": 55.0
   }

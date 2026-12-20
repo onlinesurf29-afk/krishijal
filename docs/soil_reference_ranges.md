@@ -282,3 +282,13 @@ Source: https://soilhealth.dac.gov.in/files/Manual/14072023Manual_Class_9_10.pdf
 ### Interpretation note
 
 These are general nutrient and pH classification categories for soil-test interpretation. They are not crop-specific optimal nutrient ranges. Crop-specific ranges require separate agronomic evidence and verification.
+
+## 18. Project pH Classification
+
+For consistent project-level soil interpretation, the following classification is used:
+
+- Below 6.5: Acidic
+- 6.5 to 7.5 (inclusive): Neutral
+- Above 7.5: Alkaline
+
+**Note:** ICAR-IISS *Harit Dhara* uses a stricter chemical neutrality range of 6.5–7.0, whereas this project uses 6.5–7.5 for field interpretation aligned with the Soil Health Card portal aggregates.
