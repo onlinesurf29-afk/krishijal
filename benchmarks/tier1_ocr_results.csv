@@ -1,0 +1,9 @@
+image,nitrogen_kg_ha,phosphorus_kg_ha,potassium_kg_ha,ph,organic_carbon_pct,ec_ds_m,exact_hits,ocr_confidence,needs_manual_review,latency_ms
+Screenshot 2026-12-12 at 11.05.28 AM.png,75.27,5.26,108.18,7.97,0.52,0.28,4/4,0.8822,False,18544.3
+a00971_6163ee21cedd47e49f4efc7d629c91e6.pdf,180.0,3.19,94.0,5.83,0.68,8.0,4/4,0.4308,True,36640.8
+card1_nashik_clean.jpg,75.27,5.26,108.18,7.97,0.52,0.28,4/4,0.8474,False,14194.5
+card1_nashik_lowlight.jpg,75.27,5.26,108.18,7.97,0.52,0.28,4/4,0.9711,False,13716.6
+card1_nashik_tilted6.jpg,75.27,5.26,108.18,7.97,0.52,0.28,4/4,0.9987,False,13577.9
+card2_ratnagiri_clean.jpg,180.0,3.19,94.0,5.83,0.68,8.0,4/4,0.4501,True,35999.4
+card2_ratnagiri_lowlight.jpg,180.0,3.19,94.0,5.83,1.0,0.0,4/4,0.5502,True,36011.1
+card2_ratnagiri_tilted7.jpg,180.0,3.19,94.0,5.83,1.0,0.0,4/4,0.5518,True,36473.6

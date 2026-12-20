@@ -243,22 +243,47 @@ Limitation: These are observed regional soil ranges, not crop-specific optimal t
 Project status: Regional Sugarcane soil research identified. Independent optimal-threshold verification remains pending.
 
 
-17. General Soil Health Card Fertility Classification
+## 17. Official Soil Health Card Nutrient Classification Reference
 
-The following general nutrient fertility bands are based on the Government of India's Soil Sampling and Testing Manual (2023).
+The following nutrient categories are taken from the Government of India's Soil Sampling & Testing Manual for Class IX–X (2023).
 
 | Parameter | Low | Medium | High |
-|---|---|---|---|
+|---|---:|---:|---:|
 | Available Nitrogen (N) | <280 kg/ha | 280–560 kg/ha | >560 kg/ha |
 | Available Phosphorus (P) | <10 kg/ha | 10–25 kg/ha | >25 kg/ha |
 | Available Potassium (K) | <120 kg/ha | 120–280 kg/ha | >280 kg/ha |
 
-Important: These are general soil fertility classes, not crop-specific optimal nutrient ranges.
+The manual further divides phosphorus and potassium into High and Very High categories:
+- Phosphorus: >25–50 kg/ha (High); >50 kg/ha (Very High).
+- Potassium: >280–600 kg/ha (High); >600 kg/ha (Very High).
 
-Source: Government of India, Soil Sampling and Testing Manual (2023).
-https://soilhealth.dac.gov.in/files/Manual/14072023Manual_Class_9_10.pdf
+### Soil pH interpretation
 
-18. Project pH Classification
+The same manual presents the following pH categories:
+
+| pH range | Classification |
+|---|---|
+| <4 | Extremely acid |
+| 4–5 | Strongly acid |
+| 5–6 | Moderately acid |
+| 6–7 | Slightly acid |
+| 7 | Neutral |
+| 7–8 | Moderately alkaline |
+| >8.5 | Strongly alkaline |
+
+Note: The manual's displayed pH categories do not specify the 8–8.5 interval. No additional category has been inferred here.
+
+### Official reference
+
+Ministry of Agriculture and Farmers Welfare, Ministry of Education, and CBSE. (2023). *Soil Sampling & Testing Manual for Class IX–X Students*. Government of India.
+
+Source: https://soilhealth.dac.gov.in/files/Manual/14072023Manual_Class_9_10.pdf
+
+### Interpretation note
+
+These are general nutrient and pH classification categories for soil-test interpretation. They are not crop-specific optimal nutrient ranges. Crop-specific ranges require separate agronomic evidence and verification.
+
+## 18. Project pH Classification
 
 For consistent project-level soil interpretation, the following classification is used:
 
@@ -266,4 +291,4 @@ For consistent project-level soil interpretation, the following classification i
 - 6.5 to 7.5 (inclusive): Neutral
 - Above 7.5: Alkaline
 
-Note: ICAR-IISS Harit Dhara uses a stricter chemical neutrality range of 6.5–7.0, whereas the project uses 6.5–7.5 for field interpretation based on Soil Health Card agronomic bands.
+**Note:** ICAR-IISS *Harit Dhara* uses a stricter chemical neutrality range of 6.5–7.0, whereas this project uses 6.5–7.5 for field interpretation aligned with the Soil Health Card portal aggregates.

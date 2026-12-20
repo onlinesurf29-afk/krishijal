@@ -1,0 +1,6 @@
+{
+  "data_source": "latur_crops_icar_intervals",
+  "cv_accuracy": 0.62,
+  "cv_macro_f1": 0.6199,
+  "n_samples": 600
+}
