@@ -241,3 +241,29 @@ Source URLs:
 Limitation: These are observed regional soil ranges, not crop-specific optimal thresholds. NPK and pH values are taken from two separate studies.
 
 Project status: Regional Sugarcane soil research identified. Independent optimal-threshold verification remains pending.
+
+
+17. General Soil Health Card Fertility Classification
+
+The following general nutrient fertility bands are based on the Government of India's Soil Sampling and Testing Manual (2023).
+
+| Parameter | Low | Medium | High |
+|---|---|---|---|
+| Available Nitrogen (N) | <280 kg/ha | 280–560 kg/ha | >560 kg/ha |
+| Available Phosphorus (P) | <10 kg/ha | 10–25 kg/ha | >25 kg/ha |
+| Available Potassium (K) | <120 kg/ha | 120–280 kg/ha | >280 kg/ha |
+
+Important: These are general soil fertility classes, not crop-specific optimal nutrient ranges.
+
+Source: Government of India, Soil Sampling and Testing Manual (2023).
+https://soilhealth.dac.gov.in/files/Manual/14072023Manual_Class_9_10.pdf
+
+18. Project pH Classification
+
+For consistent project-level soil interpretation, the following classification is used:
+
+- Below 6.5: Acidic
+- 6.5 to 7.5 (inclusive): Neutral
+- Above 7.5: Alkaline
+
+Note: ICAR-IISS Harit Dhara uses a stricter chemical neutrality range of 6.5–7.0, whereas the project uses 6.5–7.5 for field interpretation based on Soil Health Card agronomic bands.
