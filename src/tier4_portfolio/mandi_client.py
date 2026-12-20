@@ -28,5 +28,6 @@ def get_mandi_price(crop_id, mandi_data=None):
         ),
         "modal_price_inr_qtl": crop_prices.get("modal_price_inr_qtl"),
         "msp_2026_27_inr_qtl": crop_prices.get("msp_2026_27_inr_qtl"),
+        "frp_2026_27_inr_qtl": crop_prices.get("frp_2026_27_inr_qtl"),
         "price_source": "apmc_offline_cache",
     }
