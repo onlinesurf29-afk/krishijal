@@ -6,14 +6,39 @@
     "duration_days": 85,
     "fao56": {
       "kc_ini": 0.35,
-      "kc_mid": 1.00,
-      "kc_end": 0.30,
-      "stage_days": {"ini": 15, "dev": 25, "mid": 30, "late": 15},
+      "kc_mid": 1.0,
+      "kc_end": 0.3,
+      "stage_days": {
+        "ini": 15,
+        "dev": 25,
+        "mid": 30,
+        "late": 15
+      },
       "depletion_fraction_p": 0.55,
       "max_dry_spell_tolerance_days": 14
     },
-    "icar_optimal_soil": {"N": [60, 120], "P": [25, 50], "K": [120, 220], "pH": [6.5, 8.2]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 8.5, "input_cost_inr_per_acre": 7500},
+    "icar_optimal_soil": {
+      "N": [
+        100,
+        260
+      ],
+      "P": [
+        5,
+        18
+      ],
+      "K": [
+        120,
+        320
+      ],
+      "pH": [
+        6.5,
+        8.3
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 8.5,
+      "input_cost_inr_per_acre": 7500
+    },
     "intercrops": [
       {
         "companion_crop_id": "moong",
@@ -35,12 +60,37 @@
       "kc_ini": 0.35,
       "kc_mid": 1.05,
       "kc_end": 0.55,
-      "stage_days": {"ini": 20, "dev": 30, "mid": 35, "late": 20},
+      "stage_days": {
+        "ini": 20,
+        "dev": 30,
+        "mid": 35,
+        "late": 20
+      },
       "depletion_fraction_p": 0.55,
       "max_dry_spell_tolerance_days": 14
     },
-    "icar_optimal_soil": {"N": [70, 130], "P": [30, 55], "K": [130, 240], "pH": [6.5, 8.3]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 9.0, "input_cost_inr_per_acre": 9000},
+    "icar_optimal_soil": {
+      "N": [
+        150,
+        320
+      ],
+      "P": [
+        8,
+        24
+      ],
+      "K": [
+        180,
+        420
+      ],
+      "pH": [
+        6.5,
+        8.4
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 9.0,
+      "input_cost_inr_per_acre": 9000
+    },
     "intercrops": [
       {
         "companion_crop_id": "tur",
@@ -59,15 +109,40 @@
     "season": "Kharif",
     "duration_days": 65,
     "fao56": {
-      "kc_ini": 0.40,
+      "kc_ini": 0.4,
       "kc_mid": 1.05,
       "kc_end": 0.35,
-      "stage_days": {"ini": 12, "dev": 20, "mid": 20, "late": 13},
+      "stage_days": {
+        "ini": 12,
+        "dev": 20,
+        "mid": 20,
+        "late": 13
+      },
       "depletion_fraction_p": 0.45,
       "max_dry_spell_tolerance_days": 11
     },
-    "icar_optimal_soil": {"N": [20, 50], "P": [35, 60], "K": [120, 200], "pH": [6.2, 7.8]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 3.5, "input_cost_inr_per_acre": 6500},
+    "icar_optimal_soil": {
+      "N": [
+        120,
+        260
+      ],
+      "P": [
+        8,
+        22
+      ],
+      "K": [
+        140,
+        340
+      ],
+      "pH": [
+        6.5,
+        7.8
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 3.5,
+      "input_cost_inr_per_acre": 6500
+    },
     "intercrops": [
       {
         "companion_crop_id": "bajra",
@@ -86,15 +161,40 @@
     "season": "Kharif",
     "duration_days": 70,
     "fao56": {
-      "kc_ini": 0.40,
+      "kc_ini": 0.4,
       "kc_mid": 1.05,
       "kc_end": 0.35,
-      "stage_days": {"ini": 15, "dev": 20, "mid": 22, "late": 13},
+      "stage_days": {
+        "ini": 15,
+        "dev": 20,
+        "mid": 22,
+        "late": 13
+      },
       "depletion_fraction_p": 0.45,
       "max_dry_spell_tolerance_days": 11
     },
-    "icar_optimal_soil": {"N": [20, 50], "P": [35, 60], "K": [120, 210], "pH": [6.2, 7.8]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 3.8, "input_cost_inr_per_acre": 6800},
+    "icar_optimal_soil": {
+      "N": [
+        130,
+        270
+      ],
+      "P": [
+        8,
+        22
+      ],
+      "K": [
+        150,
+        360
+      ],
+      "pH": [
+        6.5,
+        7.8
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 3.8,
+      "input_cost_inr_per_acre": 6800
+    },
     "intercrops": [
       {
         "companion_crop_id": "tur",
@@ -113,15 +213,40 @@
     "season": "Kharif",
     "duration_days": 150,
     "fao56": {
-      "kc_ini": 0.40,
+      "kc_ini": 0.4,
       "kc_mid": 1.05,
       "kc_end": 0.45,
-      "stage_days": {"ini": 25, "dev": 40, "mid": 55, "late": 30},
-      "depletion_fraction_p": 0.50,
+      "stage_days": {
+        "ini": 25,
+        "dev": 40,
+        "mid": 55,
+        "late": 30
+      },
+      "depletion_fraction_p": 0.5,
       "max_dry_spell_tolerance_days": 16
     },
-    "icar_optimal_soil": {"N": [25, 60], "P": [40, 70], "K": [140, 240], "pH": [6.5, 8.0]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 5.2, "input_cost_inr_per_acre": 11500},
+    "icar_optimal_soil": {
+      "N": [
+        150,
+        310
+      ],
+      "P": [
+        10,
+        25
+      ],
+      "K": [
+        200,
+        440
+      ],
+      "pH": [
+        6.5,
+        8.2
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 5.2,
+      "input_cost_inr_per_acre": 11500
+    },
     "intercrops": [
       {
         "companion_crop_id": "moong",
@@ -140,15 +265,40 @@
     "season": "Kharif",
     "duration_days": 100,
     "fao56": {
-      "kc_ini": 0.40,
+      "kc_ini": 0.4,
       "kc_mid": 1.15,
-      "kc_end": 0.50,
-      "stage_days": {"ini": 20, "dev": 30, "mid": 35, "late": 15},
-      "depletion_fraction_p": 0.50,
+      "kc_end": 0.5,
+      "stage_days": {
+        "ini": 20,
+        "dev": 30,
+        "mid": 35,
+        "late": 15
+      },
+      "depletion_fraction_p": 0.5,
       "max_dry_spell_tolerance_days": 8
     },
-    "icar_optimal_soil": {"N": [30, 75], "P": [50, 80], "K": [150, 260], "pH": [6.0, 7.6]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 7.0, "input_cost_inr_per_acre": 14000},
+    "icar_optimal_soil": {
+      "N": [
+        170,
+        340
+      ],
+      "P": [
+        12,
+        28
+      ],
+      "K": [
+        220,
+        480
+      ],
+      "pH": [
+        6.3,
+        7.8
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 7.0,
+      "input_cost_inr_per_acre": 14000
+    },
     "intercrops": [
       {
         "companion_crop_id": "tur",
@@ -169,13 +319,38 @@
     "fao56": {
       "kc_ini": 0.35,
       "kc_mid": 1.15,
-      "kc_end": 0.70,
-      "stage_days": {"ini": 30, "dev": 50, "mid": 55, "late": 25},
+      "kc_end": 0.7,
+      "stage_days": {
+        "ini": 30,
+        "dev": 50,
+        "mid": 55,
+        "late": 25
+      },
       "depletion_fraction_p": 0.65,
       "max_dry_spell_tolerance_days": 9
     },
-    "icar_optimal_soil": {"N": [80, 150], "P": [40, 70], "K": [180, 320], "pH": [6.5, 8.2]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 6.5, "input_cost_inr_per_acre": 18500},
+    "icar_optimal_soil": {
+      "N": [
+        200,
+        420
+      ],
+      "P": [
+        14,
+        30
+      ],
+      "K": [
+        240,
+        520
+      ],
+      "pH": [
+        6.5,
+        8.4
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 6.5,
+      "input_cost_inr_per_acre": 18500
+    },
     "intercrops": [
       {
         "companion_crop_id": "moong",
@@ -194,15 +369,40 @@
     "season": "Annual",
     "duration_days": 330,
     "fao56": {
-      "kc_ini": 0.40,
+      "kc_ini": 0.4,
       "kc_mid": 1.25,
       "kc_end": 0.75,
-      "stage_days": {"ini": 45, "dev": 75, "mid": 150, "late": 60},
+      "stage_days": {
+        "ini": 45,
+        "dev": 75,
+        "mid": 150,
+        "late": 60
+      },
       "depletion_fraction_p": 0.65,
       "max_dry_spell_tolerance_days": 6
     },
-    "icar_optimal_soil": {"N": [180, 280], "P": [70, 115], "K": [200, 350], "pH": [6.5, 8.0]},
-    "economics_latur": {"avg_yield_qtl_per_acre": 350.0, "input_cost_inr_per_acre": 48000},
+    "icar_optimal_soil": {
+      "N": [
+        280,
+        560
+      ],
+      "P": [
+        20,
+        45
+      ],
+      "K": [
+        280,
+        600
+      ],
+      "pH": [
+        6.5,
+        8.0
+      ]
+    },
+    "economics_latur": {
+      "avg_yield_qtl_per_acre": 350.0,
+      "input_cost_inr_per_acre": 48000
+    },
     "intercrops": []
   }
 }
