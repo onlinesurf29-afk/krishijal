@@ -122,3 +122,84 @@ Limitations:
 - Crop labels: Not available
 - Full CSV quality screening: Pending
 - Final model training acceptance: NOT APPROVED
+## Dataset Source Audit Update — 12 December 2026
+
+### 1. Input File Availability
+
+| Dataset | Status |
+|---|---|
+| maharashtra_shc_unlabelled.csv | Not found |
+| real_study_crops.csv | Not found |
+| icar_semi_arid_crops.csv | Existing file found |
+
+### 2. Script Inspection
+
+- Dataset builder script inspected.
+- Eight crop-specific ICAR_SHC_RULES entries reviewed.
+- Weak-supervision logic inspected.
+- Synthetic top-up generation logic inspected.
+- Synthetic records use the provenance label `synthetic_icar_range`.
+- Real study records are designed to be exported separately as `real_study`.
+
+### 3. Important Findings
+
+- Genuine Maharashtra SHC input CSV is currently unavailable in `data/raw/`.
+- Real study data is currently unavailable.
+- Existing output CSV has been detected, but its contents and provenance have not yet been validated.
+- Dataset generation must not be reported as completed without the required SHC input.
+
+### 4. Pending Actions
+
+1. Obtain and verify the genuine Maharashtra SHC dataset.
+2. Verify source attribution and units (N, P, K in kg/ha and pH).
+3. Cross-check crop thresholds against documented references.
+4. Generate the weak-supervision dataset.
+5. Validate record counts, labels and provenance.
+6. Commit and push the verified results.
+
+### 5. Audit Status
+
+**Status:** In Progress
+
+**Audit date:** 12 December 2026
+
+## Dataset Source Audit Update — 20 December 2026
+
+### 1. Rejected Pune SHC Mendeley Dataset
+
+*Source:* Vispute et al. (2026), CC BY 4.0.
+
+*Decision:* Rejected for model training.
+
+Reasons:
+- Phosphorus and Potassium values are categorical.
+- Records contain fertilizer targets rather than crop labels.
+- Dataset contains 1,653 records.
+- 1,375 exact duplicate records were reported.
+- Unique-record count requires further verification.
+
+Permitted use:
+- Supplementary reference for Maharashtra SHC nitrogen classification bands only.
+- Not accepted as a model-training dataset.
+
+### 2. Accepted Official SHC Dashboard Reference
+
+*Source:* Government of India, Soil Health Card Dashboard.
+
+*Location:* Latur, Beed and Jalna districts, Maharashtra.
+
+*Reported coverage:*
+- Total soil tests: 29,864.
+- District/block coverage: 29 blocks.
+- Data files: data/raw/shc_dashboard/
+
+*Decision:* Accepted as an aggregate distribution reference.
+
+Usage:
+- Supports stratified sampling against documented ICAR-IISS elemental NPK ranges.
+- Individual farmer records are not treated as publicly available training data.
+- Aggregate dashboard counts are not individual soil-test observations.
+
+*Limitation:* These aggregate counts do not establish crop-specific optimal nutrient ranges.
+
+*Status:* Source audit update documented; further validation pending.
